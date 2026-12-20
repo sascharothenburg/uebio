@@ -19,102 +19,22 @@
 <meta property="og:image" content="https://uebio.de/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="app-shell.css">
+<link rel="stylesheet" href="uebio-iv.css?v=1.4">
 <style>
-
-.hdr-btns{display:flex;gap:8px;margin-top:6px;align-items:center}
-.hdr-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:rgba(255,255,255,.25);border-radius:20px;color:#fff;font-family:Nunito,sans-serif;font-size:.72rem;font-weight:800;text-decoration:none;cursor:pointer;border:none}
-.hdr-btn.hide{display:none}
-.main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px;display:flex;flex-direction:column}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-/* Startbildschirm */
-.intro{font-size:.92rem;color:#5b7185;margin-bottom:18px;line-height:1.5;font-weight:600}
-.sect-label{font-size:.72rem;font-weight:900;color:#0369a1;text-transform:uppercase;letter-spacing:.6px;margin:14px 2px 9px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.choice{background:#f0f8ff;border:2px solid #dbeafe;border-radius:16px;padding:16px 12px;cursor:pointer;text-align:center;transition:.15s;display:flex;flex-direction:column;align-items:center;gap:7px}
-.choice:hover{border-color:#7dd3fc;transform:translateY(-2px)}
-.choice.sel{border-color:#0ea5e9;background:#e0f2fe;box-shadow:0 4px 14px rgba(14,165,233,.18)}
-.choice .ico{font-size:1.9rem;line-height:1}
-.choice .nm{font-weight:800;font-size:.92rem}
-.choice .ds{font-size:.7rem;color:#6b8299;font-weight:600;line-height:1.25}
-.tabs-toggle{display:flex;gap:8px;margin:0 2px 12px}
-.tabs-toggle button{flex:1;padding:10px;border:2px solid #dbeafe;border-radius:12px;background:#f0f8ff;font-family:Nunito,sans-serif;font-weight:800;font-size:.85rem;color:#5b7185;cursor:pointer;transition:.15s}
-.tabs-toggle button.act{background:#0369a1;border-color:#0369a1;color:#fff}
-.topic-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
-.topic-grid.steps{grid-template-columns:1fr 1fr}
-.topic-b{background:#f0f8ff;border:2px solid #dbeafe;border-radius:13px;padding:11px 6px;cursor:pointer;text-align:center;font-weight:800;font-size:.82rem;color:#0c2a43;transition:.15s}
-.topic-b:hover{border-color:#7dd3fc}
-.topic-b.sel{border-color:#0ea5e9;background:#e0f2fe;color:#075985}
-.topic-b .te{display:block;font-size:1.3rem;margin-bottom:3px}
-.topic-b .td{display:block;font-size:.66rem;color:#6b8299;font-weight:700;margin-top:2px}
-.start-btn{margin-top:16px;width:100%;padding:16px;border:none;border-radius:15px;background:linear-gradient(135deg,#075985,#0ea5e9);color:#fff;font-family:Nunito,sans-serif;font-size:1.05rem;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(14,165,233,.3)}
-.start-btn:disabled{background:#c3ddf0;box-shadow:none;cursor:not-allowed}
-/* Fortschrittsleiste */
-.progress-wrap{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.progress-bar{flex:1;height:10px;background:#dbeafe;border-radius:6px;overflow:hidden}
-.progress-fill{height:100%;background:linear-gradient(90deg,#0ea5e9,#7dd3fc);border-radius:6px;transition:width .35s ease;width:0%}
-.progress-txt{font-size:.78rem;font-weight:800;color:#0369a1;white-space:nowrap}
-.score-pill{font-size:.78rem;font-weight:800;color:#16a34a;white-space:nowrap}
-/* Aufgaben-Karten */
-.q-card{flex:1;display:flex;flex-direction:column}
-.q-prompt{font-size:.82rem;font-weight:800;color:#6b8299;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
-/* Großes Aufgabendisplay */
-.task-big{text-align:center;font-size:3.2rem;font-weight:900;color:#075985;margin:18px 0 4px;letter-spacing:1px}
-.task-sub{text-align:center;font-size:.9rem;color:#6b8299;font-weight:700;margin-bottom:8px}
-/* Quiz: Antwortoptionen */
-.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-.quiz-opt{background:#f0f8ff;border:2.5px solid #dbeafe;border-radius:16px;padding:22px 12px;cursor:pointer;text-align:center;font-weight:900;font-size:1.7rem;color:#0c2a43;transition:.12s}
-.quiz-opt:hover{border-color:#7dd3fc}
-.quiz-opt.sel{border-color:#0ea5e9;background:#e0f2fe;transform:scale(1.03)}
-.quiz-opt.ok{border-color:#86efac;background:#f0fdf4;color:#16a34a}
-.quiz-opt.no{border-color:#fca5a5;background:#fef2f2;color:#dc2626}
-.quiz-opt.disabled{cursor:default;pointer-events:none}
-/* Zuordnen */
-.match-cols{display:flex;gap:14px;flex:1}
-.match-col{flex:1;display:flex;flex-direction:column;gap:7px}
-.match-item{background:#f0f8ff;border:2.5px solid #dbeafe;border-radius:13px;padding:7px 12px;cursor:pointer;font-weight:800;font-size:1.05rem;text-align:center;display:flex;align-items:center;justify-content:center;min-height:46px;transition:.12s}
-.match-item.sel{border-color:#0ea5e9;background:#e0f2fe;transform:scale(1.03)}
-.match-item.done{border-color:#86efac;background:#f0fdf4;color:#16a34a;cursor:default;opacity:.75}
-.match-item.wrong{border-color:#fca5a5;background:#fef2f2;animation:shake .4s}
-@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* Nur app-eigene Elemente – alles Gemeinsame steht in uebio-iv.css */
 /* Reihe füllen */
-.row-head{text-align:center;font-weight:900;font-size:1.15rem;color:#075985;margin-bottom:14px}
+.row-head{text-align:center;font-weight:900;font-size:1.15rem;color:var(--acc-dark);margin-bottom:14px}
 .row-list{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
-.row-line{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:1.15rem;color:#0c2a43}
-.row-line .eq{color:#6b8299}
-.row-gap{min-width:64px;height:46px;border:2.5px solid #dbeafe;border-radius:11px;background:#f0f8ff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.25rem;color:#0369a1;cursor:pointer;transition:.12s}
-.row-gap.active{border-color:#0ea5e9;background:#e0f2fe}
-.row-gap.filled{border-color:#0ea5e9;background:#e0f2fe;color:#075985}
-.row-gap.ok{border-color:#86efac;background:#f0fdf4;color:#16a34a}
-.row-gap.no{border-color:#fca5a5;background:#fef2f2;color:#dc2626}
-.row-fixed{font-weight:900;color:#075985}
-.chip-pool{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:10px}
-.num-chip{min-width:52px;height:50px;padding:0 10px;border-radius:12px;border:2.5px solid #dbeafe;background:#fff;font-weight:900;font-size:1.3rem;color:#0c2a43;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.12s}
-.num-chip:hover{border-color:#7dd3fc}
-.num-chip.used{opacity:.35;pointer-events:none}
-/* Eintippen */
-.type-input{width:100%;padding:15px;border:2.5px solid #dbeafe;border-radius:14px;font-family:Nunito,sans-serif;font-size:1.6rem;font-weight:900;text-align:center;color:#0c2a43;background:#f0f8ff;outline:none;-webkit-user-select:text;user-select:text}
-.type-input:focus{border-color:#0ea5e9}
-.type-input.ok{border-color:#86efac;background:#f0fdf4;color:#16a34a}
-.type-input.no{border-color:#fca5a5;background:#fef2f2;color:#dc2626}
-/* Feedback + Buttons */
-.feedback{text-align:center;font-weight:900;font-size:1.15rem;min-height:30px;margin:14px 0 4px;opacity:0;transition:.2s}
-.feedback.show{opacity:1}
-.feedback.ok{color:#16a34a}
-.feedback.no{color:#dc2626}
-.q-actions{display:flex;gap:10px;margin-top:auto;padding-top:14px}
-.act-btn{flex:1;padding:15px;border:none;border-radius:14px;font-family:Nunito,sans-serif;font-size:1rem;font-weight:900;cursor:pointer}
-.act-primary{background:linear-gradient(135deg,#075985,#0ea5e9);color:#fff}
-.act-primary:disabled{background:#c3ddf0;cursor:not-allowed}
-.act-ghost{background:#e0f2fe;color:#0369a1;border:2px solid #dbeafe}
-/* Ergebnis */
-.result{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
-.result .big{font-size:4.5rem;line-height:1}
-.result .rscore{font-size:2.2rem;font-weight:900;color:#0369a1}
-.result .rtxt{font-size:1.05rem;font-weight:700;color:#5b7185;max-width:300px;line-height:1.5}
-.result .rstars{font-size:2rem;letter-spacing:4px}
-.result-actions{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:10px}
-.foot{text-align:center;font-size:.66rem;color:#9cc0db;padding:10px;font-weight:600}
+.row-line{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:1.15rem;color:var(--iv-ink)}
+.row-line .eq{color:var(--iv-sub)}
+.row-gap{min-width:64px;height:46px;border:2.5px solid var(--acc-edge);border-radius:11px;background:var(--acc-pale);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.25rem;color:var(--acc);cursor:pointer;transition:.12s}
+.row-gap.active{border-color:var(--acc2);background:var(--acc-soft)}
+.row-gap.filled{border-color:var(--acc2);background:var(--acc-soft);color:var(--acc-dark)}
+.row-gap.ok{border-color:var(--ok-line);background:var(--ok-soft);color:var(--ok)}
+.row-gap.no{border-color:var(--no-line);background:var(--no-soft);color:var(--no)}
+.row-fixed{font-weight:900;color:var(--acc-dark)}
 </style>
+<script src="uebio-iv.js?v=1.4"></script>
 <script src="back-button.js"></script>
 </head>
 <body class="s-mathe iv">
@@ -202,11 +122,6 @@ var STEPS={
 };
 
 /* ===== Hilfsfunktionen ===== */
-function shuffle(arr){
-  var a=arr.slice();
-  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
-  return a;
-}
 function uniq(arr){ var s={},o=[]; arr.forEach(function(x){ if(!s[x]){s[x]=1;o.push(x);} }); return o; }
 
 /* ===== Zustand ===== */
@@ -255,9 +170,6 @@ document.querySelectorAll('#modeCards .choice').forEach(function(c){
     c.classList.add('sel'); state.mode=c.dataset.mode; checkStartReady();
   });
 });
-function checkStartReady(){
-  document.getElementById('startBtn').disabled=!(state.mode&&state.topic);
-}
 
 /* welche Reihen umfasst das Thema? */
 function rowsFor(topic){
@@ -269,10 +181,6 @@ function poolFor(topic){
 }
 
 /* ===== Navigation ===== */
-function show(scr){
-  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
-  document.getElementById(scr).classList.add('active');
-}
 function toMenu(){ show('scr-start'); }
 document.getElementById('menuBtn').addEventListener('click',toMenu);
 
@@ -297,26 +205,9 @@ function startQuiz(){
   renderQuestion();
 }
 
-function updateProgress(){
-  document.getElementById('progFill').style.width=Math.round(state.idx/state.total*100)+'%';
-  document.getElementById('progTxt').textContent=(state.idx+1)+'/'+state.total;
-  document.getElementById('scorePill').innerHTML='\u2713 '+state.score;
-}
 
-function setFeedback(ok,msg){
-  var f=document.getElementById('feedback');
-  f.className='feedback show '+(ok?'ok':'no');
-  f.textContent=msg||(ok?'\u2705 Richtig!':'\u274c Leider falsch');
-}
-function clearFeedback(){ var f=document.getElementById('feedback'); f.className='feedback'; f.textContent=''; }
 
 /* nächste Frage / Ende */
-function nextQuestion(){
-  state.idx++;
-  if(state.idx>=state.total){ showResult(); return; }
-  state.answered=false;
-  renderQuestion();
-}
 
 /* ===== Frage rendern (Dispatch) ===== */
 function renderQuestion(){
@@ -362,15 +253,18 @@ function renderQuiz(card,actions){
 }
 function checkQuiz(el,val,t){
   if(state.answered) return;
-  state.answered=true;
   var ok=(val===t.res);
-  if(ok) state.score++;
+  if(ivCheck(ok)==='retry'){ el.classList.add('no','disabled'); setFeedback(false,'\u274c Noch nicht. Lies den Tipp und versuch es nochmal!'); return; }
+  state.answered=true;
+  var clean=ok&&!ivAssisted();
+  if(clean) state.score++;
+  ivLog(clean, t.q+' = '+t.res, ok&&!clean?'tip':null);
   document.querySelectorAll('#quizOpts .quiz-opt').forEach(function(x){
     x.classList.add('disabled');
     if(parseInt(x.textContent,10)===t.res) x.classList.add('ok');
   });
   if(!ok) el.classList.add('no');
-  setFeedback(ok, ok?'\u2705 Richtig! '+t.q+' = '+t.res : '\u274c '+t.q+' = '+t.res);
+  setFeedback(ok, ok?(clean?'\u2705 Richtig! ':'\u2705 Richtig, mit Tipp! ')+t.q+' = '+t.res : '\u274c '+t.q+' = '+t.res);
   var b=document.createElement('button'); b.className='act-btn act-primary';
   b.textContent=(state.idx+1>=state.total)?'Ergebnis':'Weiter';
   b.addEventListener('click',nextQuestion);
@@ -397,11 +291,14 @@ function checkType(t,inp){
   var val=inp.value.trim();
   if(!val) return;
   var ok=(parseInt(val,10)===t.res);
+  if(ivCheck(ok)==='retry'){ retryInput(inp); setFeedback(false,'\u274c Noch nicht. Lies den Tipp und versuch es nochmal!'); return; }
   state.answered=true;
-  if(ok){ state.score++; inp.className='type-input ok'; }
-  else{ inp.className='type-input no'; }
+  var clean=ok&&!ivAssisted();
+  ivLog(clean, t.q+' = '+t.res, ok&&!clean?'tip':null);
+  if(clean) state.score++;
+  inp.className='type-input '+(ok?'ok':'no');
   inp.blur();
-  setFeedback(ok, ok?'\u2705 Richtig!' : '\u274c '+t.q+' = '+t.res);
+  setFeedback(ok, ok?(clean?'\u2705 Richtig!':'\u2705 Richtig, mit Tipp!') : '\u274c '+t.q+' = '+t.res);
   var b=document.getElementById('typeCheck');
   b.textContent=(state.idx+1>=state.total)?'Ergebnis':'Weiter';
   b.onclick=nextQuestion;
@@ -458,6 +355,7 @@ function matchClick(el,side,key){
     document.getElementById('progTxt').textContent='Paare: '+matchState.found+'/'+matchState.pairs;
     if(matchState.found>=matchState.pairs){
       state.score=matchState.pairs; state.total=matchState.pairs+matchState.errors;
+      matchState.set.forEach(function(o,i){ ivLogItem(!(matchState.missed&&matchState.missed[i]), o.q+' = '+o.res, o); });
       document.getElementById('scorePill').innerHTML='\u2713 '+state.score;
       setFeedback(true,'\ud83c\udf89 Alle Paare gefunden!');
       var b=document.createElement('button'); b.className='act-btn act-primary'; b.textContent='Weiter';
@@ -466,6 +364,7 @@ function matchClick(el,side,key){
     }
   } else {
     matchState.errors++;
+    (matchState.missed=matchState.missed||{})[lk]=1;
     el.classList.add('wrong');
     var le=matchState.leftSel.el; le.classList.add('wrong');
     setTimeout(function(){el.classList.remove('wrong'); le.classList.remove('wrong','sel'); matchState.leftSel=null;},450);
@@ -502,7 +401,7 @@ function renderRowList(){
       var g=document.createElement('div'); g.className='row-gap';
       if(i===rowState.activeGap) g.classList.add('active');
       if(rowState.filled[i]!=null){ g.classList.add('filled'); g.textContent=rowState.filled[i]; }
-      else { g.textContent='?'; }
+      else { g.textContent='?'; if(rowState.wrong&&rowState.wrong[i]) g.classList.add('no'); }
       g.dataset.gi=i;
       g.addEventListener('click',function(){
         if(state.answered) return;
@@ -563,6 +462,12 @@ function updateRowAction(){
 }
 function checkRow(){
   if(state.answered) return;
+  var wrong=rowState.gaps.filter(function(i){ return rowState.filled[i]!==rowState.lines[i].res; });
+  if(ivCheck(!wrong.length)==='retry'){
+    /* richtige Lücken bleiben, falsche werden geleert und rot markiert */
+    rowState.wrong={}; wrong.forEach(function(i){ rowState.wrong[i]=1; delete rowState.filled[i]; });
+    rowState.activeGap=wrong[0]; renderRowList(); setFeedback(false,'\u274c Noch nicht. Lies den Tipp und versuch es nochmal!'); return;
+  }
   state.answered=true;
   var allOk=true;
   document.querySelectorAll('#rowList .row-gap').forEach(function(g){
@@ -572,8 +477,10 @@ function checkRow(){
     g.classList.add(ok?'ok':'no');
     if(!ok){ allOk=false; g.textContent=rowState.lines[i].res; }
   });
-  if(allOk) state.score++;
-  setFeedback(allOk, allOk?'\u2705 Alles richtig!' : '\u274c Schau dir die roten L\u00fccken an');
+  var clean=allOk&&!ivAssisted();
+  if(clean) state.score++;
+  ivLog(clean, rowState.a+'er-Reihe', allOk&&!clean?'tip':null);
+  setFeedback(allOk, (allOk?'\u2705 Alles richtig!' : '\u274c Schau dir die roten L\u00fccken an')+(allOk&&!clean?' (mit Tipp)':''));
   var act=document.getElementById('qActions'); act.innerHTML='';
   var b=document.createElement('button'); b.className='act-btn act-primary';
   b.textContent=(state.idx+1>=state.total)?'Ergebnis':'Weiter';
@@ -581,24 +488,78 @@ function checkRow(){
 }
 
 /* ===== Ergebnis ===== */
-function showResult(){
-  show('scr-result');
-  var pct=state.total?Math.round(state.score/state.total*100):0;
-  document.getElementById('rScore').textContent=state.score+' / '+state.total;
-  var stars = pct>=90?5 : pct>=75?4 : pct>=50?3 : pct>=30?2 : 1;
-  var s=''; for(var i=0;i<5;i++){ s+= i<stars?'\u2b50':'\u2606'; }
-  document.getElementById('rStars').textContent=s;
-  var big, txt;
-  if(pct>=90){ big='\ud83c\udf89'; txt='Super! Du kannst das Einmaleins richtig gut!'; }
-  else if(pct>=75){ big='\ud83d\ude04'; txt='Sehr gut! Fast alles richtig \u2013 weiter so!'; }
-  else if(pct>=50){ big='\ud83d\ude0a'; txt='Gut gemacht! &Uuml;be noch ein bisschen, dann sitzt es.'; }
-  else { big='\ud83d\udcaa'; txt='Weiter so! &Uuml;bung macht den Meister \u2013 versuch es nochmal.'; }
-  document.getElementById('rBig').textContent=big;
-  document.getElementById('rTxt').innerHTML=txt;
+
+/* ===== Hinweise: Ableiten aus Kernaufgaben (×1, ×2, ×5, ×10) ===== */
+function hintEML(t){
+  var a=t.a, b=t.b, X=' \u00d7 ';
+  var KERN={1:1,2:1,5:1,10:1};
+  /* Kernaufgabe: direkter Merksatz */
+  function kern(n,m,nFirst){
+    var txt=nFirst? n+X+m : m+X+n;
+    if(n===1) return {tip:'Mal 1 \u00e4ndert nichts: Die Zahl bleibt gleich.', steps:[txt+' = '+m]};
+    if(n===10) return {tip:'Mal 10: H\u00e4nge an die '+m+' eine Null an.', steps:[txt+' = '+(m*10)]};
+    if(n===2) return {tip:'Mal 2 hei\u00dft verdoppeln.', steps:[m+' + '+m+' = '+(2*m)]};
+    if(n===5) return {tip:'5 mal ist die H\u00e4lfte von 10 mal.', steps:[(nFirst?'10'+X+m:m+X+'10')+' = '+(10*m), 'H\u00e4lfte von '+(10*m)+' = '+(5*m)]};
+  }
+  /* Bei 1 und 10 sofort, sonst die "schwere" Zahl zerlegen */
+  if(a===1||b===1) return kern(a===1?a:b, a===1?b:a, a===1);
+  if(a===10||b===10) return kern(a===10?a:b, a===10?b:a, a===10);
+  /* Welche Zahl wird zerlegt? Reihenfolge = leichteste Strategie zuerst */
+  var PRIO=[6,3,9,4,7,8];
+  var n=null;
+  for(var i=0;i<PRIO.length;i++){ if(a===PRIO[i]||b===PRIO[i]){ n=PRIO[i]; break; } }
+  if(n===null){ /* beide Faktoren sind 2 oder 5 */
+    var k=(a===2||a===5)?a:b; return kern(k, k===a?b:a, k===a);
+  }
+  var nFirst=(a===n), m=nFirst?b:a;
+  /* Tausch-Hinweis, wenn der andere Faktor eine Kernzahl ist (z.B. 7 × 5) */
+  if(KERN[m]){
+    var h=kern(m,n,!nFirst);
+    h.tip='Tauschaufgabe: '+(nFirst? m+X+n : n+X+m)+' ist gleich. '+h.tip;
+    return h;
+  }
+  function P(k){ return nFirst? k+X+m : m+X+k; }
+  var R=n*m;
+  switch(n){
+    case 6: return {tip:'Rechne erst '+P(5)+', dann noch einmal '+m+' dazu.', steps:[P(5)+' = '+(5*m), (5*m)+' + '+m+' = '+R]};
+    case 3: return {tip:'Rechne erst '+P(2)+', dann noch einmal '+m+' dazu.', steps:[P(2)+' = '+(2*m), (2*m)+' + '+m+' = '+R]};
+    case 9: return {tip:'Rechne erst '+P(10)+', dann einmal '+m+' weniger.', steps:[P(10)+' = '+(10*m), (10*m)+' \u2212 '+m+' = '+R]};
+    case 4: return {tip:'4 mal ist das Doppelte von 2 mal. Rechne erst '+P(2)+'.', steps:[P(2)+' = '+(2*m), (2*m)+' + '+(2*m)+' = '+R]};
+    case 7: return {tip:'Zerlege in '+P(5)+' und '+P(2)+'.', steps:[P(5)+' = '+(5*m), P(2)+' = '+(2*m), (5*m)+' + '+(2*m)+' = '+R]};
+    case 8: return {tip:'Rechne erst '+P(10)+', dann '+P(2)+' weniger.', steps:[P(10)+' = '+(10*m), P(2)+' = '+(2*m), (10*m)+' \u2212 '+(2*m)+' = '+R]};
+  }
+  return null;
+}
+
+/* Zweiter Versuch: Feld leeren, rot markieren bis zur neuen Eingabe */
+function retryInput(inp){
+  inp.className='type-input no'; inp.value='';
+  inp.addEventListener('input',function f(){ inp.className='type-input'; inp.removeEventListener('input',f); });
+  try{ inp.focus(); }catch(e){}
+}
+
+/* Reihe füllen: Nachbarzeilen unterscheiden sich immer um die Reihenzahl */
+function hintRow(a){
+  var vals=[]; for(var b=1;b<=10;b++) vals.push(a*b);
+  return {tip:'Jede Zeile ist um '+a+' gr\u00f6\u00dfer als die Zeile davor.',
+          steps:['Immer +'+a+':', vals.join(', ')]};
 }
 
 /* ===== Init ===== */
 buildTopicGrid();
+UebioIV.init({
+  hint:function(t,mode){ return mode==='row' ? hintRow(t) : hintEML(t); },
+  hintModes:['quiz','type','row'],
+  app:'einmaleins',
+  retry:['quiz','type','row'],
+  retryMode:{match:'quiz'},     /* Fehler aus Zuordnen als "Antwort w\u00e4hlen" \u00fcben */
+  praise:{
+    top:'Super! Du kannst das Einmaleins richtig gut!',
+    good:'Sehr gut! Fast alles richtig \u2013 weiter so!',
+    mid:'Gut gemacht! &Uuml;be noch ein bisschen, dann sitzt es.',
+    low:'Weiter so! &Uuml;bung macht den Meister \u2013 versuch es nochmal.'
+  }
+});
 
 /* ===== PWA ===== */
 var manifest={name:'Einmaleins',short_name:'Einmaleins',start_url:'.',display:'standalone',background_color:'#eff6ff',theme_color:'#0369a1',icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%230369a1'/%3E%3Ctext x='256' y='360' text-anchor='middle' font-size='300' font-family='sans-serif' fill='white'%3E%C3%97%3C/text%3E%3C/svg%3E",sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]};

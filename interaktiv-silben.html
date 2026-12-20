@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="fonts.css">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Silben">
+<meta name="theme-color" content="#b91c1c">
+<title>Silben interaktiv üben – zählen, bauen, trennen | Übio</title>
+<meta name="description" content="Silben interaktiv üben für Klasse 1 und 2: Silben zählen, Wörter aus Silben bauen, Silben trennen und fehlende Silben ergänzen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://uebio.de/interaktiv-silben.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Übio">
+<meta property="og:url" content="https://uebio.de/interaktiv-silben.html">
+<meta property="og:title" content="Silben interaktiv üben – zählen, bauen, trennen | Übio">
+<meta property="og:description" content="Silben interaktiv üben für Klasse 1 und 2: Silben zählen, Wörter bauen, Silben trennen und ergänzen.">
+<meta property="og:image" content="https://uebio.de/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="app-shell.css">
+<link rel="stylesheet" href="uebio-iv.css?v=1.4">
+<style>
+/* Nur app-eigene Elemente – Gemeinsames steht in uebio-iv.css */
+/* Silbenbögen: Rot/Blau im Wechsel wie in der Schule (Rot = Fachfarbe Deutsch) */
+body.iv{--arc0:#b91c1c;--arc1:#1d4ed8}
+.sy-pic{display:flex;align-items:center;justify-content:center;height:112px;margin:2px 0 6px}
+.sy-pic img{width:104px;height:104px;object-fit:contain}
+.sy-pic .emo{font-size:84px;line-height:1}
+.sy-word{text-align:center;font-weight:900;font-size:2.5rem;color:var(--iv-ink);margin:2px 0 8px;white-space:nowrap;letter-spacing:.5px}
+.syl{display:inline-block;position:relative;padding:0 3px 16px}
+.syl::after{content:'';position:absolute;left:8%;right:8%;bottom:3px;height:13px;border:4px solid transparent;border-top:none;border-radius:0 0 50% 50%/0 0 100% 100%;transition:border-color .25s}
+.syl.s0::after{border-bottom-color:var(--arc0)}
+.syl.s1::after{border-bottom-color:var(--arc1)}
+.sy-word.noarc .syl{padding-left:0;padding-right:0}
+.sy-word.noarc .syl::after{border-color:transparent}
+.sy-word.arcs .syl::after{animation:arcin .4s ease both}
+.sy-word.arcs .syl:nth-child(2)::after{animation-delay:.25s}
+.sy-word.arcs .syl:nth-child(3)::after{animation-delay:.5s}
+.sy-word.arcs .syl:nth-child(4)::after{animation-delay:.75s}
+@keyframes arcin{from{opacity:0;transform:scaleX(.3)}to{opacity:1;transform:none}}
+.sy-count{grid-template-columns:repeat(4,1fr);gap:9px}
+.sy-count .quiz-opt{padding:16px 4px}
+/* Wort bauen */
+.sy-slots{display:flex;justify-content:center;gap:7px;margin:6px 0 4px;flex-wrap:nowrap}
+.sy-slot{min-width:62px;height:54px;padding:0 8px;border-radius:12px;border:2.5px dashed var(--acc-line);background:var(--acc-pale);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.45rem;color:var(--iv-ink);cursor:pointer;transition:.12s}
+.sy-slot.filled{border-style:solid;border-color:var(--sel);background:var(--sel-soft);color:var(--sel-ink)}
+.sy-slot.ok{border-style:solid;border-color:var(--ok-line);background:var(--ok-soft);color:var(--ok)}
+.sy-slot.no{border-color:var(--no-line);background:var(--no-soft);color:var(--no)}
+.sy-slot.disabled{cursor:default}
+.sy-pool .num-chip{font-size:1.4rem;min-width:62px}
+.sy-note{text-align:center;font-size:.8rem;font-weight:700;color:var(--iv-sub);margin-top:8px;min-height:1.1rem}
+/* Silben trennen */
+.sy-split{display:flex;justify-content:center;align-items:stretch;margin:10px 0 4px;font-weight:900;color:var(--iv-ink);user-select:none;-webkit-user-select:none}
+.sy-ch{display:flex;align-items:center;padding:6px 0;pointer-events:none}
+.sy-gap{position:relative;width:.42em;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sy-gap::before{content:'';position:absolute;top:-6px;bottom:-6px;left:-9px;right:-9px}
+.sy-gap::after{content:'';width:2px;height:58%;border-radius:2px;background:var(--acc-edge)}
+.sy-gap.on::after{width:5px;height:88%;background:var(--sel)}
+.sy-gap.ok::after{width:5px;height:88%;background:var(--ok)}
+.sy-gap.miss::after{width:5px;height:88%;background:var(--ok);opacity:.4}
+.sy-gap.no::after{width:5px;height:88%;background:var(--no)}
+.sy-gap.disabled{cursor:default}
+/* Silbe ergänzen */
+.sy-fill{display:flex;justify-content:center;align-items:center;gap:6px;font-weight:900;font-size:2rem;color:var(--iv-ink);margin:4px 0 6px;white-space:nowrap}
+.sy-fill .dash{color:var(--iv-sub);font-size:1.4rem}
+.sy-fill .gap{min-width:64px;height:52px;padding:0 8px;border:2.5px dashed var(--acc-line);border-radius:12px;background:var(--acc-pale);display:flex;align-items:center;justify-content:center;color:var(--iv-sub)}
+.sy-fill .gap.ok{border-style:solid;border-color:var(--ok-line);background:var(--ok-soft);color:var(--ok)}
+.sy-opts3{grid-template-columns:repeat(3,1fr);gap:9px}
+.sy-opts3 .quiz-opt{font-size:1.45rem;padding:18px 4px}
+.sy-solve{margin-top:6px}
+</style>
+<script src="uebio-bilder.js?v=1"></script>
+<script src="uebio-iv.js?v=1.4"></script>
+<script src="back-button.js"></script>
+</head>
+<body class="s-deutsch iv">
+<div class="app">
+<div class="hdr">
+  <h1>&#x1F44F; Silben</h1>
+  <p>Interaktives &Uuml;ben</p>
+  <div class="hdr-btns">
+    <a class="hdr-btn" href="interaktiv.html#acc-deutsch">&#x2190; Zur&uuml;ck</a>
+    <a class="hdr-btn" href="index.html">&#x1F3E0; Hauptmen&uuml;</a>
+  </div>
+</div>
+<div class="main">
+
+  <!-- START -->
+  <div class="screen active" id="scr-start">
+    <p class="intro">Sprich die W&ouml;rter langsam und klatsche die Silben. Z&auml;hle, baue, trenne und erg&auml;nze sie. Du bekommst sofort R&uuml;ckmeldung. &#x1F31F;</p>
+    <div class="sect-label">&Uuml;bungsart</div>
+    <div class="cards" id="modeCards">
+      <div class="choice" data-mode="count"><span class="ico">&#x1F44F;</span><span class="nm">Silben z&auml;hlen</span><span class="ds">Wie viele Silben hat das Wort?</span></div>
+      <div class="choice" data-mode="build"><span class="ico">&#x1F9E9;</span><span class="nm">Wort bauen</span><span class="ds">Silben in die richtige Reihenfolge</span></div>
+      <div class="choice" data-mode="split"><span class="ico">&#x2702;&#xFE0F;</span><span class="nm">Silben trennen</span><span class="ds">Trennstriche setzen</span></div>
+      <div class="choice" data-mode="fill"><span class="ico">&#x2753;</span><span class="nm">Silbe erg&auml;nzen</span><span class="ds">Welche Silbe fehlt?</span></div>
+    </div>
+    <div class="sect-label">W&ouml;rter</div>
+    <div class="topic-grid" id="topicGrid"></div>
+    <button class="start-btn" id="startBtn" disabled>Los geht's!</button>
+  </div>
+
+  <!-- ÜBUNG -->
+  <div class="screen" id="scr-quiz">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+      <div class="progress-txt" id="progTxt">1/10</div>
+      <div class="score-pill" id="scorePill">&#x2713; 0</div>
+    </div>
+    <div class="q-card" id="qCard"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="q-actions" id="qActions"></div>
+  </div>
+
+  <!-- ERGEBNIS -->
+  <div class="screen" id="scr-result">
+    <div class="result">
+      <div class="big" id="rBig">&#x1F389;</div>
+      <div class="rstars" id="rStars"></div>
+      <div class="rscore" id="rScore">8 / 10</div>
+      <div class="rtxt" id="rTxt"></div>
+      <div class="result-actions">
+        <button class="act-btn act-primary" id="againBtn">Nochmal &uuml;ben</button>
+        <button class="act-btn act-ghost" id="menuBtn">Zur&uuml;ck zum Men&uuml;</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+<script>
+
+/* ===== Wortliste: Sprechsilben wie in der Grundschule =====
+   [Silben mit "-", Bild-Schl\u00fcssel aus uebio-bilder.js (oder ''), Emoji]
+   Bewusst NICHT aufgenommen (Silbengrenze in der Schulpraxis uneindeutig):
+   Pizza, Wasser, Radiergummi (Doppelkonsonant), Familie (3 oder 4 Silben),
+   Pinguin (Pin-gu-in / Pin-guin), Giraffe, Karotte, Gitarre. */
+var WORDLIST=[
+  /* 1 Silbe */
+  ['B\u00e4r','bear','\ud83d\udc3b'],['Kuh','cow','\ud83d\udc04'],['Hund','dog','\ud83d\udc36'],['Fisch','fish','\ud83d\udc1f'],
+  ['Frosch','frog','\ud83d\udc38'],['Pferd','horse','\ud83d\udc34'],['Maus','mouse','\ud83d\udc2d'],['Schwein','pig','\ud83d\udc37'],
+  ['Schaf','sheep','\ud83d\udc11'],['Milch','milk','\ud83e\udd5b'],['Brot','bread','\ud83c\udf5e'],['Ei','egg','\ud83e\udd5a'],
+  ['Saft','juice','\ud83e\uddc3'],['Reis','rice','\ud83c\udf5a'],['Eis','ice cream','\ud83c\udf66'],['Hut','hat','\ud83d\udc52'],
+  ['Schuh','shoe','\ud83d\udc5f'],['Hemd','shirt','\ud83d\udc55'],['Kleid','dress','\ud83d\udc57'],['Rock','skirt','\ud83d\udc57'],
+  ['Schal','scarf','\ud83e\udde3'],['Freund','friend','\ud83e\uddd2'],
+  /* 2 Silben */
+  ['Vo-gel','bird','\ud83d\udc26'],['Ha-se','rabbit','\ud83d\udc30'],['En-te','duck','\ud83e\udd86'],['Kat-ze','cat','\ud83d\udc31'],
+  ['Schlan-ge','snake','\ud83d\udc0d'],['Ap-fel','apple','\ud83c\udf4e'],['Ku-chen','cake','\ud83c\udf70'],['K\u00e4-se','cheese','\ud83e\uddc0'],
+  ['So-cke','sock','\ud83e\udde6'],['Ja-cke','jacket','\ud83e\udde5'],['Ho-se','trousers','\ud83d\udc56'],['Man-tel','coat','\ud83e\udde5'],
+  ['Stie-fel','boot','\ud83d\udc62'],['Hand-schuh','glove','\ud83e\udde4'],['Ma-ma','mum','\ud83d\udc69'],['Pa-pa','dad','\ud83d\udc68'],
+  ['O-ma','grandma','\ud83d\udc75'],['O-pa','grandpa','\ud83d\udc74'],['Ba-by','baby','\ud83d\udc76'],['Bru-der','brother','\ud83d\udc66'],
+  ['Tan-te','aunt','\ud83d\udc69'],['Schwes-ter','sister','\ud83d\udc67'],
+  /* 3 Silben */
+  ['Ba-na-ne','banana','\ud83c\udf4c'],['To-ma-te','','\ud83c\udf45'],['A-na-nas','','\ud83c\udf4d'],['Zi-tro-ne','','\ud83c\udf4b'],
+  ['Me-lo-ne','','\ud83c\udf48'],['Erd-bee-re','','\ud83c\udf53'],['Ko-kos-nuss','','\ud83e\udd65'],['E-le-fant','','\ud83d\udc18'],
+  ['Kro-ko-dil','','\ud83d\udc0a'],['K\u00e4n-gu-ru','','\ud83e\udd98'],['A-mei-se','','\ud83d\udc1c'],['Schild-kr\u00f6-te','','\ud83d\udc22'],
+  ['Pa-pa-gei','','\ud83e\udd9c'],['Fle-der-maus','','\ud83e\udd87'],['Ra-ke-te','','\ud83d\ude80'],['Te-le-fon','','\u260e\ufe0f'],
+  ['Ka-me-ra','','\ud83d\udcf7'],['Trom-pe-te','','\ud83c\udfba'],['Re-gen-schirm','','\u2602\ufe0f'],['La-ter-ne','','\ud83c\udfee'],
+  ['Hub-schrau-ber','','\ud83d\ude81'],['Li-ne-al','','\ud83d\udccf'],['Ka-len-der','','\ud83d\udcc5'],
+  /* 4 Silben */
+  ['Scho-ko-la-de','','\ud83c\udf6b'],['A-vo-ca-do','','\ud83e\udd51'],['Man-da-ri-ne','','\ud83c\udf4a'],['Re-gen-bo-gen','','\ud83c\udf08'],
+  ['Kran-ken-wa-gen','','\ud83d\ude91'],['Ta-schen-lam-pe','','\ud83d\udd26'],['Ther-mo-me-ter','','\ud83c\udf21\ufe0f']
+];
+var WORDS=WORDLIST.map(function(r,i){
+  var s=r[0].split('-');
+  return {id:i, syl:s, w:s.join(''), n:s.length, img:r[1], emo:r[2]};
+});
+var BILDER=window.UEBIO_BILDER||{};
+
+var TOPICS={
+  k12:{label:'1\u20132 Silben', emoji:'\ud83d\udfe2', min:1, max:2},
+  k34:{label:'3\u20134 Silben', emoji:'\ud83d\udfe0', min:3, max:4},
+  mix:{label:'Gemischt',        emoji:'\ud83c\udfb2', min:1, max:4}
+};
+var TOPIC_ORDER=['k12','k34','mix'];
+var N_PER_ROUND=10;
+/* Bauen, trennen und ergänzen gehen erst ab 2 Silben */
+function minSyl(mode,top){ return mode==='count' ? top.min : Math.max(2,top.min); }
+function topicDesc(k,mode){
+  var t=TOPICS[k], lo=minSyl(mode||'count',t), hi=t.max;
+  if(k==='mix') return lo+' bis '+hi+' Silben';
+  return lo===hi ? lo+' Silben' : lo+' oder '+hi+' Silben';
+}
+
+/* ===== Hilfsfunktionen ===== */
+function rnd(a){ return a[Math.floor(Math.random()*a.length)]; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function hy(t){ return t.syl.join('-'); }            /* Ba-na-ne */
+function spaced(t){ return t.syl.join(' \u2013 '); }  /* Ba – na – ne */
+function silben(n){ return n===1?'1 Silbe':n+' Silben'; }
+/* Silbenkönig = Selbstlaut bzw. Zwielaut der Silbe */
+var KOENIG_RE=/(au|äu|eu|ei|ai|ie|ee|aa|oo|[aeiouäöüy])/i;
+function koenig(sy){ var m=sy.match(KOENIG_RE); return m?m[1].toLowerCase():''; }
+function picHTML(t){
+  var src=t.img&&BILDER[t.img];
+  if(src&&src.indexOf('data:image')===0) return '<div class="sy-pic"><img src="'+src+'" alt="Bild"></div>';
+  return '<div class="sy-pic"><span class="emo">'+t.emo+'</span></div>';
+}
+/* Wort mit Silbenbögen; arcs=false zeigt das Wort ohne Bögen */
+function wordHTML(t,arcs){
+  var h='<div class="sy-word '+(arcs?'arcs':'noarc')+'" id="syWord">';
+  t.syl.forEach(function(s,i){ h+='<span class="syl s'+(i%2)+'">'+esc(s)+'</span>'; });
+  return h+'</div>';
+}
+function showArcs(){ var w=document.getElementById('syWord'); if(w){ w.className='sy-word arcs'; } }
+/* Schriftgröße so, dass auch lange Wörter in eine Zeile passen */
+function fitSize(len,extra){
+  var wAvail=Math.min(window.innerWidth||400,560)-60;
+  return Math.max(20,Math.min(40,Math.floor(wAvail/(len*0.66+(extra||0)))));
+}
+
+/* ===== Aufgaben ===== */
+function poolFor(mode,topic){
+  var t=TOPICS[topic], lo=minSyl(mode,t);
+  return WORDS.filter(function(w){ return w.n>=lo && w.n<=t.max; });
+}
+/* gleichmäßig über die Silbenzahlen verteilt */
+function makeQueue(){
+  var pool=poolFor(state.mode,state.topic), groups={}, keys=[];
+  pool.forEach(function(w){ if(!groups[w.n]){ groups[w.n]=[]; keys.push(w.n); } groups[w.n].push(w); });
+  keys.forEach(function(k){ groups[k]=shuffle(groups[k]); });
+  var out=[], k=0, guard=0;
+  keys=shuffle(keys);
+  while(out.length<N_PER_ROUND && guard<200){
+    guard++;
+    var g=groups[keys[k%keys.length]]; k++;
+    if(g.length) out.push(g.shift());
+    if(!keys.some(function(x){ return groups[x].length; })) break;
+  }
+  return shuffle(out);
+}
+
+/* ===== Zustand ===== */
+var state={mode:null,topic:null,queue:[],idx:0,score:0,total:0,answered:false};
+var cur={};   /* Daten der aktuellen Aufgabe (Ablenker, Lücke, Auswahl …) */
+
+/* ===== Startbildschirm ===== */
+function buildTopicGrid(){
+  var g=document.getElementById('topicGrid'); g.innerHTML='';
+  TOPIC_ORDER.forEach(function(k){
+    var m=TOPICS[k];
+    var b=document.createElement('div'); b.className='topic-b'; b.dataset.topic=k;
+    b.innerHTML='<span class="te">'+m.emoji+'</span>'+m.label+'<span class="td">'+topicDesc(k,state.mode)+'</span>';
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#topicGrid .topic-b').forEach(function(x){x.classList.remove('sel');});
+      b.classList.add('sel'); state.topic=k; checkStartReady();
+    });
+    g.appendChild(b);
+  });
+}
+function updateTopicDescs(){
+  document.querySelectorAll('#topicGrid .topic-b').forEach(function(b){
+    b.querySelector('.td').textContent=topicDesc(b.dataset.topic,state.mode);
+  });
+}
+document.querySelectorAll('#modeCards .choice').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('#modeCards .choice').forEach(function(x){x.classList.remove('sel');});
+    c.classList.add('sel'); state.mode=c.dataset.mode; updateTopicDescs(); checkStartReady();
+  });
+});
+document.getElementById('menuBtn').addEventListener('click',function(){ show('scr-start'); });
+document.getElementById('startBtn').addEventListener('click',startQuiz);
+document.getElementById('againBtn').addEventListener('click',startQuiz);
+
+function startQuiz(){
+  state.queue=makeQueue();
+  state.idx=0; state.score=0; state.total=state.queue.length; state.answered=false;
+  show('scr-quiz');
+  renderQuestion();
+}
+
+/* ===== Frage rendern ===== */
+function renderQuestion(){
+  updateProgress();
+  clearFeedback();
+  var card=document.getElementById('qCard'), actions=document.getElementById('qActions');
+  card.innerHTML=''; actions.innerHTML='';
+  var t=state.queue[state.idx];
+  cur={t:t};
+  if(state.mode==='count') renderCount(card,actions,t);
+  else if(state.mode==='build') renderBuild(card,actions,t);
+  else if(state.mode==='split') renderSplit(card,actions,t);
+  else renderFill(card,actions,t);
+}
+function addPrompt(card,txt){ var p=document.createElement('div'); p.className='q-prompt'; p.innerHTML=txt; card.appendChild(p); }
+function addHTML(card,html){ var d=document.createElement('div'); d.innerHTML=html; while(d.firstChild) card.appendChild(d.firstChild); }
+function nextBtn(){
+  var act=document.getElementById('qActions'); act.innerHTML='';
+  var b=document.createElement('button'); b.className='act-btn act-primary';
+  b.textContent=(state.idx+1>=state.total)?'Ergebnis':'Weiter';
+  b.addEventListener('click',nextQuestion); act.appendChild(b);
+}
+function checkBtn(actions,fn){
+  var b=document.createElement('button'); b.className='act-btn act-primary'; b.id='syCheck'; b.textContent='Pr\u00fcfen';
+  b.addEventListener('click',fn); actions.appendChild(b); return b;
+}
+var NOCH='\u274c Noch nicht. Lies den Tipp und versuch es nochmal!';
+function finish(ok,label,msgOk,msgNo){
+  state.answered=true;
+  var clean=ok&&!ivAssisted();
+  if(clean) state.score++;
+  ivLog(clean,label,ok&&!clean?'tip':null);
+  setFeedback(ok, ok?(clean?'\u2705 '+msgOk:'\u2705 '+msgOk+' (mit Tipp)') : '\u274c '+msgNo);
+  nextBtn();
+}
+
+/* ---------- 1) SILBEN ZÄHLEN ---------- */
+function renderCount(card,actions,t){
+  addPrompt(card,'Wie viele Silben hat das Wort?');
+  addHTML(card,picHTML(t)+wordHTML(t,false));
+  document.getElementById('syWord').style.fontSize=fitSize(t.w.length,1)+'px';
+  var box=document.createElement('div'); box.className='quiz-opts sy-count'; box.id='quizOpts';
+  [1,2,3,4].forEach(function(v){
+    var d=document.createElement('div'); d.className='quiz-opt'; d.textContent=v; d.dataset.v=v;
+    d.addEventListener('click',function(){ checkCount(d,v,t); });
+    box.appendChild(d);
+  });
+  card.appendChild(box);
+}
+function checkCount(el,v,t){
+  if(state.answered) return;
+  var ok=(v===t.n);
+  if(ivCheck(ok)==='retry'){ el.classList.add('no','disabled'); setFeedback(false,NOCH); return; }
+  document.querySelectorAll('#quizOpts .quiz-opt').forEach(function(x){
+    x.classList.add('disabled'); if(+x.dataset.v===t.n) x.classList.add('ok');
+  });
+  if(!ok) el.classList.add('no');
+  showArcs();
+  finish(ok, hy(t)+' = '+t.n, 'Richtig! '+hy(t)+' hat '+silben(t.n)+'.', hy(t)+' hat '+silben(t.n)+'.');
+}
+
+/* ---------- 2) WORT BAUEN ---------- */
+/* Ablenker: eine Silbe aus einem anderen Wort (klein, nicht am Wortanfang).
+   Sie darf mit den Silben zusammen kein anderes Wort der Liste ergeben
+   (sonst wäre z.B. bei O-pa mit "ma" auch O-ma richtig). */
+function lc(s){ return s.toLowerCase(); }
+function makesOtherWord(tiles,t){
+  return WORDS.some(function(w){
+    if(w.id===t.id || w.n!==t.n) return false;
+    var bag=tiles.slice();
+    return w.syl.every(function(s){ var i=bag.indexOf(s); if(i<0) return false; bag.splice(i,1); return true; });
+  });
+}
+function pickDistractor(t){
+  var own=t.syl.map(lc), cand=[];
+  WORDS.forEach(function(w){
+    if(w.id===t.id) return;
+    w.syl.forEach(function(s,i){ if(i>0 && own.indexOf(lc(s))<0 && cand.indexOf(s)<0) cand.push(s); });
+  });
+  cand=shuffle(cand);
+  for(var i=0;i<cand.length;i++){ if(!makesOtherWord(t.syl.concat([cand[i]]),t)) return cand[i]; }
+  return null;
+}
+function renderBuild(card,actions,t){
+  addPrompt(card,'Bau das Wort aus den Silben');
+  addHTML(card,picHTML(t));
+  var d=pickDistractor(t);
+  var tiles=t.syl.map(function(s,i){ return {s:s, i:i}; });
+  if(d) tiles.push({s:d, i:-1});
+  /* nie schon in der richtigen Reihenfolge mischen */
+  var order, g=0;
+  do{ order=shuffle(tiles); g++; } while(g<20 && order.slice(0,t.n).every(function(x,k){ return x.i===k; }));
+  cur.tiles=order; cur.slots=[]; for(var k=0;k<t.n;k++) cur.slots.push(-1);   /* Slot -> Index in tiles */
+  cur.bad={};
+  var slots=document.createElement('div'); slots.className='sy-slots'; slots.id='sySlots';
+  for(var s=0;s<t.n;s++){
+    (function(s){
+      var el=document.createElement('div'); el.className='sy-slot'; el.dataset.s=s;
+      el.addEventListener('click',function(){ unplace(s); });
+      slots.appendChild(el);
+    })(s);
+  }
+  card.appendChild(slots);
+  var pool=document.createElement('div'); pool.className='chip-pool sy-pool'; pool.id='syPool';
+  order.forEach(function(x,i){
+    var c=document.createElement('div'); c.className='num-chip'; c.textContent=x.s; c.dataset.i=i;
+    c.addEventListener('click',function(){ place(i); });
+    pool.appendChild(c);
+  });
+  card.appendChild(pool);
+  var n=document.createElement('div'); n.className='sy-note'; n.textContent='Tippe die Silben der Reihe nach an. Eine Silbe ist zu viel!'; card.appendChild(n);
+  var b=checkBtn(actions,function(){ checkBuild(t); }); b.disabled=true;
+  /* Slots in eine Zeile: bei 4 Silben etwas schmaler */
+  if(t.n>=4) slots.querySelectorAll('.sy-slot').forEach(function(e){ e.style.minWidth='0'; e.style.flex='1'; e.style.fontSize='1.25rem'; e.style.padding='0 4px'; });
+  paintBuild();
+}
+function place(i){
+  if(state.answered) return;
+  if(cur.slots.indexOf(i)>=0) return;
+  var s=cur.slots.indexOf(-1); if(s<0) return;
+  cur.slots[s]=i; delete cur.bad[s]; paintBuild();
+}
+function unplace(s){
+  if(state.answered || cur.slots[s]<0) return;
+  cur.slots[s]=-1; paintBuild();
+}
+function paintBuild(){
+  var slotEls=document.querySelectorAll('#sySlots .sy-slot');
+  cur.slots.forEach(function(ti,s){
+    var el=slotEls[s];
+    el.textContent= ti>=0 ? cur.tiles[ti].s : '';
+    el.className='sy-slot'+(ti>=0?' filled':'')+(cur.bad[s]?' no':'');
+  });
+  document.querySelectorAll('#syPool .num-chip').forEach(function(c){
+    c.classList.toggle('used', cur.slots.indexOf(+c.dataset.i)>=0);
+  });
+  var b=document.getElementById('syCheck'); if(b) b.disabled=(cur.slots.indexOf(-1)>=0);
+}
+function checkBuild(t){
+  if(state.answered || cur.slots.indexOf(-1)>=0) return;
+  var wrong=[];
+  cur.slots.forEach(function(ti,s){ if(cur.tiles[ti].s!==t.syl[s]) wrong.push(s); });
+  var ok=!wrong.length;
+  if(ivCheck(ok)==='retry'){
+    /* richtige bleiben liegen, falsche gehen zurück und der Platz wird rot */
+    cur.bad={};
+    wrong.forEach(function(s){ cur.slots[s]=-1; cur.bad[s]=1; });
+    paintBuild(); setFeedback(false,NOCH); return;
+  }
+  var slotEls=document.querySelectorAll('#sySlots .sy-slot');
+  cur.slots.forEach(function(ti,s){
+    slotEls[s].className='sy-slot disabled '+(wrong.indexOf(s)<0?'ok':'no');
+  });
+  document.querySelectorAll('#syPool .num-chip').forEach(function(c){ c.classList.add('disabled'); });
+  var sol=document.createElement('div'); sol.className='sy-solve';
+  sol.innerHTML=wordHTML(t,true);
+  document.getElementById('qCard').appendChild(sol);
+  document.getElementById('syWord').style.fontSize=fitSize(t.w.length,1)+'px';
+  var note=document.querySelector('.sy-note'); if(note) note.textContent='';
+  finish(ok, hy(t), 'Richtig gebaut: '+t.w+'!', 'So heißt das Wort: '+hy(t));
+}
+
+/* ---------- 3) SILBEN TRENNEN ---------- */
+function cutsOf(t){ var c=[], p=0; for(var i=0;i<t.n-1;i++){ p+=t.syl[i].length; c.push(p); } return c; }
+function renderSplit(card,actions,t){
+  addPrompt(card,'Tippe zwischen die Buchstaben und trenne die Silben');
+  addHTML(card,picHTML(t));
+  cur.on={}; cur.bad={};
+  var row=document.createElement('div'); row.className='sy-split'; row.id='sySplit';
+  row.style.fontSize=fitSize(t.w.length,(t.w.length-1)*0.42)+'px';
+  for(var i=0;i<t.w.length;i++){
+    if(i>0){
+      (function(pos){
+        var g=document.createElement('div'); g.className='sy-gap'; g.dataset.p=pos;
+        g.setAttribute('role','button'); g.setAttribute('aria-label','Trennstrich nach Buchstabe '+pos);
+        g.addEventListener('click',function(){ toggleGap(pos); });
+        row.appendChild(g);
+      })(i);
+    }
+    var c=document.createElement('div'); c.className='sy-ch'; c.textContent=t.w[i]; row.appendChild(c);
+  }
+  card.appendChild(row);
+  var n=document.createElement('div'); n.className='sy-note'; n.id='syNote'; card.appendChild(n);
+  checkBtn(actions,function(){ checkSplit(t); });
+  paintSplit();
+}
+function toggleGap(p){
+  if(state.answered) return;
+  if(cur.on[p]) delete cur.on[p]; else cur.on[p]=1;
+  delete cur.bad[p]; paintSplit();
+}
+function paintSplit(){
+  document.querySelectorAll('#sySplit .sy-gap').forEach(function(g){
+    var p=+g.dataset.p; g.className='sy-gap'+(cur.on[p]?' on':'')+(cur.bad[p]?' no':'');
+  });
+  var k=Object.keys(cur.on).length, n=document.getElementById('syNote');
+  if(n) n.textContent= k ? k+(k===1?' Trennstrich':' Trennstriche')+' gesetzt' : 'Noch kein Trennstrich gesetzt';
+}
+function checkSplit(t){
+  if(state.answered) return;
+  var soll=cutsOf(t), sollSet={}; soll.forEach(function(p){ sollSet[p]=1; });
+  var zuviel=Object.keys(cur.on).filter(function(p){ return !sollSet[p]; }).map(Number);
+  var fehlt=soll.filter(function(p){ return !cur.on[p]; });
+  var ok=!zuviel.length && !fehlt.length;
+  if(ivCheck(ok)==='retry'){
+    cur.bad={};
+    zuviel.forEach(function(p){ delete cur.on[p]; cur.bad[p]=1; });
+    paintSplit();
+    var tx=[]; if(fehlt.length) tx.push(fehlt.length===1?'1 Strich fehlt':fehlt.length+' Striche fehlen'); if(zuviel.length) tx.push(zuviel.length===1?'1 Strich war falsch':zuviel.length+' Striche waren falsch');
+    setFeedback(false,'\u274c Noch nicht: '+tx.join(', ')+'. Lies den Tipp!'); return;
+  }
+  document.querySelectorAll('#sySplit .sy-gap').forEach(function(g){
+    var p=+g.dataset.p, c='sy-gap disabled';
+    if(sollSet[p]) c+= cur.on[p] ? ' ok' : ' miss';
+    else if(cur.on[p]) c+=' no';
+    g.className=c;
+  });
+  var n=document.getElementById('syNote'); if(n) n.textContent='';
+  var sol=document.createElement('div'); sol.className='sy-solve';
+  sol.innerHTML=wordHTML(t,true);
+  document.getElementById('qCard').appendChild(sol);
+  document.getElementById('syWord').style.fontSize=fitSize(t.w.length,1)+'px';
+  finish(ok, hy(t), 'Richtig getrennt: '+hy(t)+'!', 'Richtig getrennt: '+hy(t));
+}
+
+/* ---------- 4) SILBE ERGÄNZEN ---------- */
+/* Eine Silbe fehlt (beliebige Stelle). Ablenker kommen von derselben
+   Stelle anderer Wörter (Anfang groß, sonst klein) und dürfen kein
+   anderes Wort der Liste ergeben (O-ma: "pa" wäre auch richtig). */
+function fillCandidates(t,gap){
+  var right=t.syl[gap], out=[];
+  var words={}; WORDS.forEach(function(w){ words[w.w]=1; });
+  WORDS.forEach(function(w){
+    if(w.id===t.id) return;
+    w.syl.forEach(function(s,i){
+      if((i===0)!==(gap===0)) return;
+      if(lc(s)===lc(right) || out.indexOf(s)>=0) return;
+      var test=t.syl.slice(); test[gap]=s;
+      if(words[test.join('')]) return;
+      out.push(s);
+    });
+  });
+  return out;
+}
+function renderFill(card,actions,t){
+  addPrompt(card,'Welche Silbe fehlt?');
+  addHTML(card,picHTML(t));
+  var gap=Math.floor(Math.random()*t.n);
+  var cand=shuffle(fillCandidates(t,gap));
+  /* ähnlich lange Ablenker bevorzugen */
+  var right=t.syl[gap];
+  cand.sort(function(a,b){ return Math.abs(a.length-right.length)-Math.abs(b.length-right.length); });
+  var opts=shuffle([right].concat(shuffle(cand.slice(0,6)).slice(0,2)));
+  cur.gap=gap; cur.opts=opts;
+  var row=document.createElement('div'); row.className='sy-fill'; row.id='syFill';
+  t.syl.forEach(function(s,i){
+    if(i>0){ var d=document.createElement('span'); d.className='dash'; d.textContent='\u2013'; row.appendChild(d); }
+    var e=document.createElement('span');
+    if(i===gap){ e.className='gap'; e.id='syGap'; e.textContent='?'; }
+    else e.textContent=s;
+    row.appendChild(e);
+  });
+  var len=t.w.length+2+t.n;
+  row.style.fontSize=fitSize(len,0)+'px';
+  card.appendChild(row);
+  var box=document.createElement('div'); box.className='quiz-opts sy-opts3'; box.id='quizOpts';
+  opts.forEach(function(v){
+    var d=document.createElement('div'); d.className='quiz-opt'; d.textContent=v;
+    d.addEventListener('click',function(){ checkFill(d,v,t); });
+    box.appendChild(d);
+  });
+  card.appendChild(box);
+}
+function checkFill(el,v,t){
+  if(state.answered) return;
+  var right=t.syl[cur.gap], ok=(v===right);
+  if(ivCheck(ok)==='retry'){ el.classList.add('no','disabled'); setFeedback(false,NOCH); return; }
+  document.querySelectorAll('#quizOpts .quiz-opt').forEach(function(x){
+    x.classList.add('disabled'); if(x.textContent===right) x.classList.add('ok');
+  });
+  if(!ok) el.classList.add('no');
+  var g=document.getElementById('syGap'); g.textContent=right; g.className='gap ok';
+  var sol=document.createElement('div'); sol.className='sy-solve';
+  sol.innerHTML=wordHTML(t,true);
+  document.getElementById('qCard').appendChild(sol);
+  document.getElementById('syWord').style.fontSize=fitSize(t.w.length,1)+'px';
+  finish(ok, hy(t), 'Richtig! '+hy(t), 'Es fehlt \u201e'+right+'\u201c: '+hy(t));
+}
+
+/* ===== Hinweise ===== */
+var TIP_KLATSCH='Sprich das Wort langsam und klatsche bei jeder Silbe.';
+var TIP_KOENIG='In jeder Silbe steckt ein Silbenk\u00f6nig: a, e, i, o, u, \u00e4, \u00f6, \u00fc, au, ei, eu.';
+function hintSilben(t,mode){
+  if(!t) return null;
+  var ks=t.syl.map(koenig);
+  var steps=[spaced(t), t.n+'-mal geklatscht \u2192 '+silben(t.n), (t.n===1?'Silbenk\u00f6nig: ':'Silbenk\u00f6nige: ')+ks.join(' \u00b7 ')];
+  if(mode==='count') return {tip:TIP_KLATSCH, steps:steps};
+  if(mode==='build') return {tip:'Sprich das Wort zum Bild langsam und klatsche bei jeder Silbe. '+TIP_KOENIG+' Die erste Silbe beginnt mit einem gro\u00dfen Buchstaben.', steps:steps.concat(['Ein Wort: '+t.w])};
+  if(mode==='split') return {tip:TIP_KLATSCH+' '+TIP_KOENIG, steps:[t.w].concat(steps).concat(['Trennstriche: '+hy(t)])};
+  if(mode==='fill'){
+    var g=(cur.t===t && cur.gap!=null)?cur.gap:t.n-1;
+    return {tip:'Sprich das Wort zum Bild langsam. Probiere jede Silbe in der L\u00fccke aus. Welches Wort kennst du?', steps:steps.concat(['Es fehlt: '+t.syl[g]])};
+  }
+  return null;
+}
+
+/* ===== Init ===== */
+buildTopicGrid();
+UebioIV.init({
+  app:'silben',
+  hint:hintSilben,
+  hintTitle:'So pr\u00fcfst du es:',
+  praise:{
+    top:'Super! Du kannst Silben richtig gut h\u00f6ren!',
+    good:'Sehr gut! Fast alles richtig \u2013 weiter so!',
+    mid:'Gut gemacht! &Uuml;be noch ein bisschen, dann sitzt es.',
+    low:'Weiter so! Tipp: Sprich langsam und klatsche bei jeder Silbe.'
+  }
+});
+
+/* ===== PWA ===== */
+var manifest={name:'Silben',short_name:'Silben',start_url:'.',display:'standalone',background_color:'#fef2f2',theme_color:'#b91c1c',icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%23b91c1c'/%3E%3Ctext x='256' y='330' text-anchor='middle' font-size='230' font-family='sans-serif' fill='white'%3EBa%3C/text%3E%3C/svg%3E",sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]};
+var mblob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
+var mlink=document.createElement('link');mlink.rel='manifest';mlink.href=URL.createObjectURL(mblob);document.head.appendChild(mlink);
+
+document.addEventListener('contextmenu',function(e){e.preventDefault();});
+
+</script>
+<script src="ads.js"></script>
+</body>
+</html>

@@ -19,85 +19,20 @@
 <meta property="og:image" content="https://uebio.de/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="app-shell.css">
+<link rel="stylesheet" href="uebio-iv.css?v=1.4">
 <style>
-
+/* Nur app-eigene Elemente und Abweichungen – Gemeinsames steht in uebio-iv.css */
 .hdr h1{display:flex;align-items:center;gap:8px}
 .hdr .sub{font-size:.66rem;opacity:.85;margin-top:1px;font-weight:600}
 .hdr-btns{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
 .hdr-btn{background:rgba(255,255,255,.22);border:none;color:#fff;font-family:Nunito,sans-serif;font-size:.78rem;font-weight:800;padding:7px 13px;border-radius:20px;cursor:pointer;text-decoration:none;white-space:nowrap;display:inline-block}
 .hdr-btn:hover{background:rgba(255,255,255,.32)}
-.main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px;display:flex;flex-direction:column}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* Startbildschirm */
-.intro{font-size:.92rem;color:#5b7185;margin-bottom:18px;line-height:1.5;font-weight:600}
-.sect-label{font-size:.72rem;font-weight:900;color:#0369a1;text-transform:uppercase;letter-spacing:.6px;margin:14px 2px 9px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.choice{background:#f0f8ff;border:2px solid #dbeafe;border-radius:16px;padding:16px 12px;cursor:pointer;text-align:center;transition:.15s;display:flex;flex-direction:column;align-items:center;gap:7px}
-.choice:hover{border-color:#7dd3fc;transform:translateY(-2px)}
-.choice.sel{border-color:#0ea5e9;background:#e0f2fe;box-shadow:0 4px 14px rgba(14,165,233,.18)}
-.choice .ico{font-size:1.9rem;line-height:1}
-.choice .nm{font-weight:800;font-size:.92rem}
-.choice .ds{font-size:.7rem;color:#6b8299;font-weight:600;line-height:1.25}
 .topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .topic-b{background:#f0f8ff;border:2px solid #dbeafe;border-radius:13px;padding:13px 8px;cursor:pointer;text-align:center;font-weight:800;font-size:.86rem;color:#0c2a43;transition:.15s}
-.topic-b:hover{border-color:#7dd3fc}
-.topic-b.sel{border-color:#0ea5e9;background:#e0f2fe;color:#075985}
 .topic-b .te{display:block;font-size:1.5rem;margin-bottom:3px}
-.topic-b .td{display:block;font-size:.66rem;color:#6b8299;font-weight:700;margin-top:2px}
-.start-btn{margin-top:16px;width:100%;padding:16px;border:none;border-radius:15px;background:linear-gradient(135deg,#075985,#0ea5e9);color:#fff;font-family:Nunito,sans-serif;font-size:1.05rem;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(14,165,233,.3)}
-.start-btn:disabled{background:#c3ddf0;box-shadow:none;cursor:not-allowed}
-/* Fortschrittsleiste */
-.progress-wrap{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.progress-bar{flex:1;height:10px;background:#dbeafe;border-radius:6px;overflow:hidden}
-.progress-fill{height:100%;background:linear-gradient(90deg,#0ea5e9,#7dd3fc);border-radius:6px;transition:width .35s ease;width:0%}
-.progress-txt{font-size:.78rem;font-weight:800;color:#0369a1;white-space:nowrap}
-.score-pill{font-size:.78rem;font-weight:800;color:#16a34a;white-space:nowrap}
-/* Aufgaben-Karten */
-.q-card{flex:1;display:flex;flex-direction:column}
-.q-prompt{font-size:.82rem;font-weight:800;color:#6b8299;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
-/* Großes Aufgabendisplay */
-.task-big{text-align:center;font-size:3.2rem;font-weight:900;color:#075985;margin:18px 0 4px;letter-spacing:1px}
-.task-sub{text-align:center;font-size:.9rem;color:#6b8299;font-weight:700;margin-bottom:8px}
-/* Quiz: Antwortoptionen */
-.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-.quiz-opt{background:#f0f8ff;border:2.5px solid #dbeafe;border-radius:16px;padding:22px 12px;cursor:pointer;text-align:center;font-weight:900;font-size:1.7rem;color:#0c2a43;transition:.12s}
-.quiz-opt:hover{border-color:#7dd3fc}
-.quiz-opt.sel{border-color:#0ea5e9;background:#e0f2fe;transform:scale(1.03)}
-.quiz-opt.ok{border-color:#86efac;background:#f0fdf4;color:#16a34a}
-.quiz-opt.no{border-color:#fca5a5;background:#fef2f2;color:#dc2626}
-.quiz-opt.disabled{cursor:default;pointer-events:none}
-/* Zuordnen */
-.match-cols{display:flex;gap:14px;flex:1}
-.match-col{flex:1;display:flex;flex-direction:column;gap:7px}
-.match-item{background:#f0f8ff;border:2.5px solid #dbeafe;border-radius:13px;padding:7px 12px;cursor:pointer;font-weight:800;font-size:1.05rem;text-align:center;display:flex;align-items:center;justify-content:center;min-height:46px;transition:.12s}
-.match-item.sel{border-color:#0ea5e9;background:#e0f2fe;transform:scale(1.03)}
-.match-item.done{border-color:#86efac;background:#f0fdf4;color:#16a34a;cursor:default;opacity:.75}
-.match-item.wrong{border-color:#fca5a5;background:#fef2f2;animation:shake .4s}
-@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-/* Eintippen */
-.type-input{width:100%;padding:15px;border:2.5px solid #dbeafe;border-radius:14px;font-family:Nunito,sans-serif;font-size:1.6rem;font-weight:900;text-align:center;color:#0c2a43;background:#f0f8ff;outline:none;-webkit-user-select:text;user-select:text}
-.type-input:focus{border-color:#0ea5e9}
-.type-input.ok{border-color:#86efac;background:#f0fdf4;color:#16a34a}
-.type-input.no{border-color:#fca5a5;background:#fef2f2;color:#dc2626}
-/* Feedback + Buttons */
-.feedback{text-align:center;font-weight:900;font-size:1.15rem;min-height:30px;margin:14px 0 4px;opacity:0;transition:.2s}
-.feedback.show{opacity:1}
-.feedback.ok{color:#16a34a}
-.feedback.no{color:#dc2626}
-.q-actions{display:flex;gap:10px;margin-top:auto;padding-top:14px}
-.act-btn{flex:1;padding:15px;border:none;border-radius:14px;font-family:Nunito,sans-serif;font-size:1rem;font-weight:900;cursor:pointer}
-.act-primary{background:linear-gradient(135deg,#075985,#0ea5e9);color:#fff}
-.act-primary:disabled{background:#c3ddf0;cursor:not-allowed}
-.act-ghost{background:#e0f2fe;color:#0369a1;border:2px solid #dbeafe}
-/* Ergebnis */
-.result{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
-.result .big{font-size:4.5rem;line-height:1}
-.result .rscore{font-size:2.2rem;font-weight:900;color:#0369a1}
-.result .rtxt{font-size:1.05rem;font-weight:700;color:#5b7185;max-width:300px;line-height:1.5}
-.result .rstars{font-size:2rem;letter-spacing:4px}
-.result-actions{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:10px}
-.foot{text-align:center;font-size:.66rem;color:#9cc0db;padding:10px;font-weight:600}
 </style>
+<script src="uebio-iv.js?v=1.4"></script>
 <script src="back-button.js"></script>
 </head>
 <body class="s-mathe iv">
@@ -158,11 +93,6 @@
 <script>
 
 /* ===== Hilfsfunktionen ===== */
-function shuffle(arr){
-  var a=arr.slice();
-  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
-  return a;
-}
 function ri(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
 
 /* ===== Themen-Definitionen (Zahlenräume) ===== */
@@ -243,15 +173,8 @@ document.querySelectorAll('#modeCards .choice').forEach(function(c){
     c.classList.add('sel'); state.mode=c.dataset.mode; checkStartReady();
   });
 });
-function checkStartReady(){
-  document.getElementById('startBtn').disabled=!(state.mode&&state.topic);
-}
 
 /* ===== Navigation ===== */
-function show(scr){
-  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
-  document.getElementById(scr).classList.add('active');
-}
 function toMenu(){ show('scr-start'); }
 document.getElementById('menuBtn').addEventListener('click',toMenu);
 
@@ -267,26 +190,9 @@ function startQuiz(){
   renderQuestion();
 }
 
-function updateProgress(){
-  document.getElementById('progFill').style.width=Math.round(state.idx/state.total*100)+'%';
-  document.getElementById('progTxt').textContent=(state.idx+1)+'/'+state.total;
-  document.getElementById('scorePill').innerHTML='\u2713 '+state.score;
-}
 
-function setFeedback(ok,msg){
-  var f=document.getElementById('feedback');
-  f.className='feedback show '+(ok?'ok':'no');
-  f.textContent=msg||(ok?'\u2705 Richtig!':'\u274c Leider falsch');
-}
-function clearFeedback(){ var f=document.getElementById('feedback'); f.className='feedback'; f.textContent=''; }
 
 /* nächste Frage / Ende */
-function nextQuestion(){
-  state.idx++;
-  if(state.idx>=state.total){ showResult(); return; }
-  state.answered=false;
-  renderQuestion();
-}
 
 /* ===== Frage rendern (Dispatch) ===== */
 function renderQuestion(){
@@ -331,15 +237,18 @@ function renderQuiz(card,actions){
 }
 function checkQuiz(el,val,t){
   if(state.answered) return;
-  state.answered=true;
   var ok=(val===t.res);
-  if(ok) state.score++;
+  if(ivCheck(ok)==='retry'){ el.classList.add('no','disabled'); setFeedback(false,'\u274c Noch nicht. Lies den Tipp und versuch es nochmal!'); return; }
+  state.answered=true;
+  var clean=ok&&!ivAssisted();
+  if(clean) state.score++;
+  ivLog(clean, t.q+' = '+t.res, ok&&!clean?'tip':null);
   document.querySelectorAll('#quizOpts .quiz-opt').forEach(function(x){
     x.classList.add('disabled');
     if(parseInt(x.textContent,10)===t.res) x.classList.add('ok');
   });
   if(!ok) el.classList.add('no');
-  setFeedback(ok, ok?'\u2705 Richtig! '+t.q+' = '+t.res : '\u274c '+t.q+' = '+t.res);
+  setFeedback(ok, ok?(clean?'\u2705 Richtig! ':'\u2705 Richtig, mit Tipp! ')+t.q+' = '+t.res : '\u274c '+t.q+' = '+t.res);
   var b=document.createElement('button'); b.className='act-btn act-primary';
   b.textContent=(state.idx+1>=state.total)?'Ergebnis':'Weiter';
   b.addEventListener('click',nextQuestion);
@@ -366,11 +275,14 @@ function checkType(t,inp){
   var val=inp.value.trim();
   if(!val) return;
   var ok=(parseInt(val,10)===t.res);
+  if(ivCheck(ok)==='retry'){ retryInput(inp); setFeedback(false,'\u274c Noch nicht. Lies den Tipp und versuch es nochmal!'); return; }
   state.answered=true;
-  if(ok){ state.score++; inp.className='type-input ok'; }
-  else{ inp.className='type-input no'; }
+  var clean=ok&&!ivAssisted();
+  ivLog(clean, t.q+' = '+t.res, ok&&!clean?'tip':null);
+  if(clean) state.score++;
+  inp.className='type-input '+(ok?'ok':'no');
   inp.blur();
-  setFeedback(ok, ok?'\u2705 Richtig!' : '\u274c '+t.q+' = '+t.res);
+  setFeedback(ok, ok?(clean?'\u2705 Richtig!':'\u2705 Richtig, mit Tipp!') : '\u274c '+t.q+' = '+t.res);
   var b=document.getElementById('typeCheck');
   b.textContent=(state.idx+1>=state.total)?'Ergebnis':'Weiter';
   b.onclick=nextQuestion;
@@ -419,6 +331,7 @@ function matchClick(el,side,key){
     document.getElementById('progTxt').textContent='Paare: '+matchState.found+'/'+matchState.pairs;
     if(matchState.found>=matchState.pairs){
       state.score=matchState.pairs; state.total=matchState.pairs+matchState.errors;
+      matchState.set.forEach(function(o,i){ ivLogItem(!(matchState.missed&&matchState.missed[i]), o.q+' = '+o.res, o); });
       document.getElementById('scorePill').innerHTML='\u2713 '+state.score;
       setFeedback(true,'\ud83c\udf89 Alle Paare gefunden!');
       var b=document.createElement('button'); b.className='act-btn act-primary'; b.textContent='Weiter';
@@ -427,6 +340,7 @@ function matchClick(el,side,key){
     }
   } else {
     matchState.errors++;
+    (matchState.missed=matchState.missed||{})[lk]=1;
     el.classList.add('wrong');
     var le=matchState.leftSel.el; le.classList.add('wrong');
     setTimeout(function(){el.classList.remove('wrong'); le.classList.remove('wrong','sel'); matchState.leftSel=null;},450);
@@ -444,7 +358,7 @@ function renderGap(card,actions){
   if(pos===0){ answer=t.a; display='\u25A2 '+opSym+' '+t.b+' = '+t.res; }
   else if(pos===1){ answer=t.b; display=t.a+' '+opSym+' \u25A2 = '+t.res; }
   else { answer=t.res; display=t.a+' '+opSym+' '+t.b+' = \u25A2'; }
-  gapState={answer:answer};
+  gapState={answer:answer,pos:pos};
   var html='<div class="q-prompt">Welche Zahl fehlt im K\u00e4stchen?</div>';
   html+='<div class="task-big">'+display+'</div>';
   html+='<input class="type-input" id="gapInput" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="?">';
@@ -462,35 +376,125 @@ function checkGap(inp){
   var val=inp.value.trim();
   if(!val) return;
   var ok=(parseInt(val,10)===gapState.answer);
+  if(ivCheck(ok)==='retry'){ retryInput(inp); setFeedback(false,'\u274c Noch nicht. Lies den Tipp und versuch es nochmal!'); return; }
   state.answered=true;
-  if(ok){ state.score++; inp.className='type-input ok'; }
-  else{ inp.className='type-input no'; }
+  var clean=ok&&!ivAssisted(), t=state.queue[state.idx];
+  ivLog(clean, t.q+' = '+t.res, ok&&!clean?'tip':null);
+  if(clean) state.score++;
+  inp.className='type-input '+(ok?'ok':'no');
   inp.blur();
-  setFeedback(ok, ok?'\u2705 Richtig!' : '\u274c Die richtige Zahl ist '+gapState.answer);
+  setFeedback(ok, ok?(clean?'\u2705 Richtig!':'\u2705 Richtig, mit Tipp!') : '\u274c Die richtige Zahl ist '+gapState.answer);
   var b=document.getElementById('gapCheck');
   b.textContent=(state.idx+1>=state.total)?'Ergebnis':'Weiter';
   b.onclick=nextQuestion;
 }
 
 /* ===== Ergebnis ===== */
-function showResult(){
-  show('scr-result');
-  var pct=state.total?Math.round(state.score/state.total*100):0;
-  document.getElementById('rScore').textContent=state.score+' / '+state.total;
-  var stars = pct>=90?5 : pct>=75?4 : pct>=50?3 : pct>=30?2 : 1;
-  var s=''; for(var i=0;i<5;i++){ s+= i<stars?'\u2b50':'\u2606'; }
-  document.getElementById('rStars').textContent=s;
-  var big, txt;
-  if(pct>=90){ big='\ud83c\udf89'; txt='Super! Du rechnest richtig gut!'; }
-  else if(pct>=75){ big='\ud83d\ude04'; txt='Sehr gut! Fast alles richtig \u2013 weiter so!'; }
-  else if(pct>=50){ big='\ud83d\ude0a'; txt='Gut gemacht! &Uuml;be noch ein bisschen, dann sitzt es.'; }
-  else { big='\ud83d\udcaa'; txt='Weiter so! &Uuml;bung macht den Meister \u2013 versuch es nochmal.'; }
-  document.getElementById('rBig').textContent=big;
-  document.getElementById('rTxt').innerHTML=txt;
+
+/* ===== Hinweise: Rechenstrategien Plus/Minus =====
+   Plus:  Tauschaufgabe (kleine Zahl zuerst), Verdoppeln / Fast-Verdoppeln,
+          Partnerzahlen der 10, Zehnerübergang (bis zum Zehner auffüllen),
+          ZR 100 schrittweise: erst Zehner, dann Einer.
+   Minus: schrittweise, Zehnerübergang rückwärts, Probe mit Plus.
+   "Zahl finden": Umkehraufgabe. */
+var H_MINUS=' \u2212 ';
+function hintAdd(a,b){
+  var steps=[], tip='', x=a, y=b;
+  if(a<b && a<10 && b-a>1){ x=b; y=a; steps.push('Tauschaufgabe: '+x+' + '+y); }
+  var res=x+y;
+  if(x<10 && y<10){
+    if(x===y) return {tip:'Das ist eine Verdopplungsaufgabe.', steps:steps.concat([x+' + '+x+' = '+res])};
+    if(Math.abs(x-y)===1){ var s=Math.min(x,y);
+      return {tip:'Fast eine Verdopplung: Denk an '+s+' + '+s+'.', steps:[s+' + '+s+' = '+(2*s), (2*s)+' + 1 = '+res]}; }
+  }
+  var tens=y-y%10, u=y%10, cur=x;
+  if(tens>0){ steps.push(cur+' + '+tens+' = '+(cur+tens)); cur+=tens; }
+  var e=cur%10, crossed=false;
+  if(u>0){
+    if(e>0 && e+u>10){
+      var r=10-e; crossed=true;
+      steps.push(cur+' + '+r+' = '+(cur+r));
+      steps.push((cur+r)+' + '+(u-r)+' = '+res);
+    } else if(cur>=10 && e>0 && tens===0){
+      steps.push(e+' + '+u+' = '+(e+u));
+      steps.push((cur-e)+' + '+(e+u)+' = '+res);
+    } else {
+      steps.push(cur+' + '+u+' = '+res);
+    }
+  }
+  if(tens>0) tip='Rechne erst die Zehner dazu, dann die Einer.'+(crossed?' Bei den Einern f\u00fcllst du zuerst bis zum n\u00e4chsten Zehner auf.':'');
+  else if(crossed) tip='F\u00fclle zuerst bis zur '+(cur-e+10)+' auf. Zerlege dazu die '+u+'.';
+  else if(e>0 && e+u===10) tip='Partnerzahlen: '+e+' und '+u+' ergeben zusammen 10.';
+  else if(cur>=10 && e>0) tip='Rechne nur mit den Einern: '+e+' + '+u+'.';
+  else tip='Starte bei der gr\u00f6\u00dferen Zahl '+x+' und z\u00e4hle '+y+' weiter.';
+  if(x!==a) tip='Tausche: '+x+' + '+y+' ist leichter. '+tip;
+  return {tip:tip, steps:steps};
+}
+function hintSub(a,b){
+  var steps=[], tip='', res=a-b;
+  var tens=b-b%10, u=b%10, cur=a, crossed=false;
+  if(tens>0){ steps.push(cur+H_MINUS+tens+' = '+(cur-tens)); cur-=tens; }
+  var e=cur%10;
+  if(u>0){
+    if(e<u && e>0){
+      crossed=true;
+      steps.push(cur+H_MINUS+e+' = '+(cur-e));
+      steps.push((cur-e)+H_MINUS+(u-e)+' = '+res);
+    } else if(e<u && e===0){
+      crossed=true;
+      steps.push('10'+H_MINUS+u+' = '+(10-u));
+      steps.push((cur-10)+' + '+(10-u)+' = '+res);
+    } else if(cur>=10 && tens===0 && e===u){
+      steps.push(cur+H_MINUS+u+' = '+res);
+    } else if(cur>=10 && tens===0){
+      steps.push(e+H_MINUS+u+' = '+(e-u));
+      steps.push((cur-e)+' + '+(e-u)+' = '+res);
+    } else {
+      steps.push(cur+H_MINUS+u+' = '+res);
+    }
+  }
+  steps.push('Probe: '+res+' + '+b+' = '+a);
+  if(tens>0) tip='Ziehe erst die Zehner ab, dann die Einer.'+(crossed?' Bei den Einern gehst du zuerst bis zum Zehner zur\u00fcck.':'');
+  else if(crossed && e>0) tip='Gehe zuerst bis zur '+(cur-e)+' zur\u00fcck. Zerlege dazu die '+u+'.';
+  else if(crossed) tip='Nimm einen Zehner und denk an 10'+H_MINUS+u+' = '+(10-u)+'.';
+  else if(cur>=10 && e===u && tens===0) tip='Die Einer fallen genau weg \u2013 es bleiben nur die Zehner.';
+  else if(cur>=10) tip='Rechne nur mit den Einern: '+e+H_MINUS+u+'.';
+  else tip='Z\u00e4hle von '+b+' bis '+a+' \u2013 wie viele Schritte sind das?';
+  return {tip:tip, steps:steps};
+}
+function hintPlain(t){ return t.op==='+' ? hintAdd(t.a,t.b) : hintSub(t.a,t.b); }
+function hintGR(t,mode){
+  if(mode!=='gap' || !gapState || gapState.pos==null || gapState.pos===2) return hintPlain(t);
+  var p=gapState.pos, expr, h;
+  if(t.op==='+'){ var known=(p===0)?t.b:t.a; expr=t.res+H_MINUS+known; h=hintSub(t.res,known); }
+  else if(p===0){ expr=t.res+' + '+t.b; h=hintAdd(t.res,t.b); }
+  else { expr=t.a+H_MINUS+t.res; h=hintSub(t.a,t.res); }
+  var st=h.steps.filter(function(s){ return s.indexOf('Probe')!==0 && s.indexOf('Tausch')!==0; });
+  return {tip:'Nutze die Umkehraufgabe: '+expr+' = ?', steps:['Umkehraufgabe: '+expr].concat(st).concat(['Die fehlende Zahl ist '+gapState.answer])};
+}
+
+/* Zweiter Versuch: Feld leeren, rot markieren bis zur neuen Eingabe */
+function retryInput(inp){
+  inp.className='type-input no'; inp.value='';
+  inp.addEventListener('input',function f(){ inp.className='type-input'; inp.removeEventListener('input',f); });
+  try{ inp.focus(); }catch(e){}
 }
 
 /* ===== Init ===== */
 buildTopicGrid();
+UebioIV.init({
+  hint:hintGR,
+  hintModes:['quiz','type','gap'],
+  app:'grundrechnen',
+  retry:['quiz','type','gap'],
+  retryMode:{match:'quiz'},
+  praise:{
+    top:'Super! Du rechnest richtig gut!',
+    good:'Sehr gut! Fast alles richtig \u2013 weiter so!',
+    mid:'Gut gemacht! &Uuml;be noch ein bisschen, dann sitzt es.',
+    low:'Weiter so! &Uuml;bung macht den Meister \u2013 versuch es nochmal.'
+  }
+});
 
 /* ===== PWA ===== */
 var manifest={name:'Plus & Minus',short_name:'Plus & Minus',start_url:'.',display:'standalone',background_color:'#eff6ff',theme_color:'#0369a1',icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%230369a1'/%3E%3Ctext x='256' y='360' text-anchor='middle' font-size='300' font-family='sans-serif' fill='white'%3E%2B%3C/text%3E%3C/svg%3E",sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]};

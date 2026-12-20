@@ -19,63 +19,9 @@
 <meta property="og:image" content="https://uebio.de/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="app-shell.css">
+<link rel="stylesheet" href="uebio-iv.css?v=1.4">
 <style>
-
-.hdr-btns{display:flex;gap:8px;margin-top:6px;align-items:center}
-.hdr-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:rgba(255,255,255,.25);border-radius:20px;color:#fff;font-family:Nunito,sans-serif;font-size:.72rem;font-weight:800;text-decoration:none;cursor:pointer;border:none}
-.hdr-btn.hide{display:none}
-.main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px;display:flex;flex-direction:column}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-/* Startbildschirm */
-.intro{font-size:.92rem;color:#5b7185;margin-bottom:18px;line-height:1.5;font-weight:600}
-.sect-label{font-size:.72rem;font-weight:900;color:#b91c1c;text-transform:uppercase;letter-spacing:.6px;margin:14px 2px 9px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.choice{background:#f0f8ff;border:2px solid #fee2e2;border-radius:16px;padding:16px 12px;cursor:pointer;text-align:center;transition:.15s;display:flex;flex-direction:column;align-items:center;gap:7px}
-.choice:hover{border-color:#7dd3fc;transform:translateY(-2px)}
-.choice.sel{border-color:#dc2626;background:#fef2f2;box-shadow:0 4px 14px rgba(14,165,233,.18)}
-.choice .ico{font-size:1.9rem;line-height:1}
-.choice .nm{font-weight:800;font-size:.92rem}
-.choice .ds{font-size:.7rem;color:#6b8299;font-weight:600;line-height:1.25}
-.tabs-toggle{display:flex;gap:8px;margin:0 2px 12px}
-.tabs-toggle button{flex:1;padding:10px;border:2px solid #fee2e2;border-radius:12px;background:#f0f8ff;font-family:Nunito,sans-serif;font-weight:800;font-size:.85rem;color:#5b7185;cursor:pointer;transition:.15s}
-.tabs-toggle button.act{background:#b91c1c;border-color:#b91c1c;color:#fff}
-.topic-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
-.topic-grid.steps{grid-template-columns:1fr 1fr}
-.topic-b{background:#f0f8ff;border:2px solid #fee2e2;border-radius:13px;padding:11px 6px;cursor:pointer;text-align:center;font-weight:800;font-size:.82rem;color:#0c2a43;transition:.15s}
-.topic-b:hover{border-color:#7dd3fc}
-.topic-b.sel{border-color:#dc2626;background:#fef2f2;color:#075985}
-.topic-b .te{display:block;font-size:1.3rem;margin-bottom:3px}
-.topic-b .td{display:block;font-size:.66rem;color:#6b8299;font-weight:700;margin-top:2px}
-.start-btn{margin-top:16px;width:100%;padding:16px;border:none;border-radius:15px;background:linear-gradient(135deg,#075985,#dc2626);color:#fff;font-family:Nunito,sans-serif;font-size:1.05rem;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(14,165,233,.3)}
-.start-btn:disabled{background:#c3ddf0;box-shadow:none;cursor:not-allowed}
-/* Fortschrittsleiste */
-.progress-wrap{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.progress-bar{flex:1;height:10px;background:#fee2e2;border-radius:6px;overflow:hidden}
-.progress-fill{height:100%;background:linear-gradient(90deg,#dc2626,#7dd3fc);border-radius:6px;transition:width .35s ease;width:0%}
-.progress-txt{font-size:.78rem;font-weight:800;color:#b91c1c;white-space:nowrap}
-.score-pill{font-size:.78rem;font-weight:800;color:#16a34a;white-space:nowrap}
-/* Aufgaben-Karten */
-.q-card{flex:1;display:flex;flex-direction:column}
-.q-prompt{font-size:.82rem;font-weight:800;color:#6b8299;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
-/* Großes Aufgabendisplay */
-.task-big{text-align:center;font-size:3.2rem;font-weight:900;color:#075985;margin:18px 0 4px;letter-spacing:1px}
-.task-sub{text-align:center;font-size:.9rem;color:#6b8299;font-weight:700;margin-bottom:8px}
-/* Quiz: Antwortoptionen */
-.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
-.quiz-opt{background:#f0f8ff;border:2.5px solid #fee2e2;border-radius:16px;padding:22px 12px;cursor:pointer;text-align:center;font-weight:900;font-size:1.7rem;color:#0c2a43;transition:.12s}
-.quiz-opt:hover{border-color:#7dd3fc}
-.quiz-opt.sel{border-color:#dc2626;background:#fef2f2;transform:scale(1.03)}
-.quiz-opt.ok{border-color:#86efac;background:#f0fdf4;color:#16a34a}
-.quiz-opt.no{border-color:#fca5a5;background:#fef2f2;color:#dc2626}
-.quiz-opt.disabled{cursor:default;pointer-events:none}
-/* Zuordnen */
-.match-cols{display:flex;gap:14px;flex:1}
-.match-col{flex:1;display:flex;flex-direction:column;gap:7px}
-.match-item{background:#f0f8ff;border:2.5px solid #fee2e2;border-radius:13px;padding:7px 12px;cursor:pointer;font-weight:800;font-size:1.05rem;text-align:center;display:flex;align-items:center;justify-content:center;min-height:46px;transition:.12s}
-.match-item.sel{border-color:#dc2626;background:#fef2f2;transform:scale(1.03)}
-.match-item.done{border-color:#86efac;background:#f0fdf4;color:#16a34a;cursor:default;opacity:.75}
-.match-item.wrong{border-color:#fca5a5;background:#fef2f2;animation:shake .4s}
-@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+/* Nur app-eigene Elemente und Abweichungen – Gemeinsames steht in uebio-iv.css */
 /* Reihe füllen */
 .row-head{text-align:center;font-weight:900;font-size:1.15rem;color:#075985;margin-bottom:14px}
 .row-list{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
@@ -87,34 +33,8 @@
 .row-gap.ok{border-color:#86efac;background:#f0fdf4;color:#16a34a}
 .row-gap.no{border-color:#fca5a5;background:#fef2f2;color:#dc2626}
 .row-fixed{font-weight:900;color:#075985}
-.chip-pool{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:10px}
-.num-chip{min-width:52px;height:50px;padding:0 10px;border-radius:12px;border:2.5px solid #fee2e2;background:#fff;font-weight:900;font-size:1.3rem;color:#0c2a43;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.12s}
-.num-chip:hover{border-color:#7dd3fc}
-.num-chip.used{opacity:.35;pointer-events:none}
-/* Eintippen */
-.type-input{width:100%;padding:15px;border:2.5px solid #fee2e2;border-radius:14px;font-family:Nunito,sans-serif;font-size:1.6rem;font-weight:900;text-align:center;color:#0c2a43;background:#f0f8ff;outline:none;-webkit-user-select:text;user-select:text}
-.type-input:focus{border-color:#dc2626}
-.type-input.ok{border-color:#86efac;background:#f0fdf4;color:#16a34a}
-.type-input.no{border-color:#fca5a5;background:#fef2f2;color:#dc2626}
-/* Feedback + Buttons */
-.feedback{text-align:center;font-weight:900;font-size:1.15rem;min-height:30px;margin:14px 0 4px;opacity:0;transition:.2s}
-.feedback.show{opacity:1}
-.feedback.ok{color:#16a34a}
-.feedback.no{color:#dc2626}
-.q-actions{display:flex;gap:10px;margin-top:auto;padding-top:14px}
-.act-btn{flex:1;padding:15px;border:none;border-radius:14px;font-family:Nunito,sans-serif;font-size:1rem;font-weight:900;cursor:pointer}
-.act-primary{background:linear-gradient(135deg,#075985,#dc2626);color:#fff}
-.act-primary:disabled{background:#c3ddf0;cursor:not-allowed}
-.act-ghost{background:#fef2f2;color:#b91c1c;border:2px solid #fee2e2}
-/* Ergebnis */
-.result{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
-.result .big{font-size:4.5rem;line-height:1}
-.result .rscore{font-size:2.2rem;font-weight:900;color:#b91c1c}
-.result .rtxt{font-size:1.05rem;font-weight:700;color:#5b7185;max-width:300px;line-height:1.5}
-.result .rstars{font-size:2rem;letter-spacing:4px}
-.result-actions{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:10px}
-.foot{text-align:center;font-size:.66rem;color:#9cc0db;padding:10px;font-weight:600}
 </style>
+<script src="uebio-iv.js?v=1.4"></script>
 <script src="back-button.js"></script>
 </head>
 <body class="s-deutsch iv">
@@ -237,7 +157,6 @@ var PAIRS_34 = PAIRS_12.concat([
 
 /* ===== Helpers ===== */
 function rnd(a){return a[Math.floor(Math.random()*a.length)];}
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function lc(w){return w.charAt(0).toLowerCase()+w.slice(1);}
 function uc(w){return w.charAt(0).toUpperCase()+w.slice(1);}
 
@@ -278,15 +197,8 @@ document.querySelectorAll('#modeCards .choice').forEach(function(c){
     c.classList.add('sel'); state.mode=c.dataset.mode; checkStartReady();
   });
 });
-function checkStartReady(){
-  document.getElementById('startBtn').disabled=!(state.mode&&state.topic);
-}
 
 /* ===== Navigation ===== */
-function show(scr){
-  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
-  document.getElementById(scr).classList.add('active');
-}
 function toMenu(){ show('scr-start'); }
 document.getElementById('menuBtn').addEventListener('click',toMenu);
 document.getElementById('startBtn').addEventListener('click',startQuiz);
@@ -309,22 +221,10 @@ function startQuiz(){
   renderQuestion();
 }
 
-function updateProgress(){
-  document.getElementById('progFill').style.width=Math.round(state.idx/state.total*100)+'%';
-  document.getElementById('progTxt').textContent=(state.idx+1)+'/'+state.total;
-  document.getElementById('scorePill').innerHTML='\u2713 '+state.score;
-}
 function setFeedback(ok,msg){
   var f=document.getElementById('feedback');
   f.className='feedback show '+(ok?'ok':'no');
   f.innerHTML=msg||(ok?'\u2705 Richtig!':'\u274c Leider falsch');
-}
-function clearFeedback(){ var f=document.getElementById('feedback'); f.className='feedback'; f.textContent=''; }
-function nextQuestion(){
-  state.idx++;
-  if(state.idx>=state.total){ showResult(); return; }
-  state.answered=false;
-  renderQuestion();
 }
 function weiterBtn(){
   var b=document.createElement('button'); b.className='act-btn act-primary';
@@ -362,16 +262,21 @@ function renderPair(card,actions){
 }
 function checkPair(el,val,richtig,p){
   if(state.answered) return;
-  state.answered=true;
   var ok=(val===richtig);
-  if(ok) state.score++;
+  /* Nur zwei Antworten: ein zweiter Versuch w\u00e4re geschenkt. Der erste
+     Fehler z\u00e4hlt deshalb gleich als zweiter -> L\u00f6sungsweg sofort. */
+  if(ivCheck(ok)==='retry') ivCheck(false);
+  state.answered=true;
+  var clean=ok&&!ivAssisted();
+  if(clean) state.score++;
+  ivLog(clean, richtig, ok&&!clean?'tip':null);
   document.querySelectorAll('#quizOpts .quiz-opt').forEach(function(x){
     x.classList.add('disabled');
     if(x.textContent===richtig) x.classList.add('ok');
   });
   if(!ok) el.classList.add('no');
   var grund = p.note ? ' ('+p.note+')' : (p.cap?' \u2013 Nomen werden gro\u00dfgeschrieben.':' \u2013 das ist kein Nomen.');
-  setFeedback(ok, (ok?'\u2705 Richtig! ':'\u274c Richtig ist: ')+'<b>'+richtig+'</b>'+grund);
+  setFeedback(ok, (ok?(clean?'\u2705 Richtig! ':'\u2705 Richtig, mit Tipp! '):'\u274c Richtig ist: ')+'<b>'+richtig+'</b>'+grund);
   weiterBtn();
 }
 
@@ -408,14 +313,26 @@ function renderSentence(card,actions,kind){
 }
 function toggleWord(el,i){
   if(state.answered) return;
+  el.classList.remove('no');
   if(sentState.sel[i]){ delete sentState.sel[i]; el.classList.remove('filled'); }
   else { sentState.sel[i]=1; el.classList.add('filled'); }
 }
 function checkSentence(){
   if(state.answered) return;
-  state.answered=true;
   var soll=sentState.soll, sent=sentState.sent;
   var sollSet={}; soll.forEach(function(i){sollSet[i]=1;});
+  var f0=0, z0=0;
+  soll.forEach(function(i){ if(!sentState.sel[i]) f0++; });
+  Object.keys(sentState.sel).forEach(function(i){ if(!sollSet[i]) z0++; });
+  if(ivCheck(!f0&&!z0)==='retry'){
+    /* falsch angetippte W\u00f6rter abw\u00e4hlen und rot markieren, richtige bleiben */
+    document.querySelectorAll('#wordPool .num-chip').forEach(function(el){
+      var i=el.dataset.i; if(sentState.sel[i] && !sollSet[i]){ delete sentState.sel[i]; el.classList.remove('filled'); el.classList.add('no'); }
+    });
+    var t0=[]; if(f0) t0.push(f0+(f0===1?' Wort fehlt':' W\u00f6rter fehlen')); if(z0) t0.push(z0+(z0===1?' Wort war zu viel':' W\u00f6rter waren zu viel'));
+    setFeedback(false,'\u274c Noch nicht: '+t0.join(', ')+'. Lies den Tipp!'); return;
+  }
+  state.answered=true;
   var richtig=0, fehlend=0, zuviel=0;
   document.querySelectorAll('#wordPool .num-chip').forEach(function(el){
     var i=parseInt(el.dataset.i,10);
@@ -427,10 +344,12 @@ function checkSentence(){
     if(soll_) el.textContent=uc(sent[i][0]);
   });
   var allesRichtig=(fehlend===0 && zuviel===0);
-  if(allesRichtig) state.score++;
+  var clean=allesRichtig&&!ivAssisted();
+  if(clean) state.score++;
   var satz=sent.map(function(w,i){ return (sentState.kind==='find') ? w[0] : (mustCap(w[1],i)?uc(w[0]):lc(w[0])); }).join(' ');
+  ivLog(clean, satz, allesRichtig&&!clean?'tip':null);
   var msg;
-  if(allesRichtig){ msg='\u2705 Alles richtig! <b>'+satz+'</b>'; }
+  if(allesRichtig){ msg=(clean?'\u2705 Alles richtig! ':'\u2705 Alles richtig, mit Tipp! ')+'<b>'+satz+'</b>'; }
   else {
     var teile=[];
     if(fehlend) teile.push(fehlend+(fehlend===1?' Wort fehlt':' W\u00f6rter fehlen'));
@@ -444,24 +363,63 @@ function checkSentence(){
 }
 
 /* ===== Ergebnis ===== */
-function showResult(){
-  show('scr-result');
-  var pct=state.total?Math.round(state.score/state.total*100):0;
-  document.getElementById('rScore').textContent=state.score+' / '+state.total;
-  var stars = pct>=90?5 : pct>=75?4 : pct>=50?3 : pct>=30?2 : 1;
-  var s=''; for(var i=0;i<5;i++){ s+= i<stars?'\u2b50':'\u2606'; }
-  document.getElementById('rStars').textContent=s;
-  var big, txt;
-  if(pct>=90){ big='\ud83c\udf89'; txt='Super! Du kennst dich mit der Gro\u00df- und Kleinschreibung richtig gut aus!'; }
-  else if(pct>=75){ big='\ud83d\ude04'; txt='Sehr gut! Fast alles richtig \u2013 weiter so!'; }
-  else if(pct>=50){ big='\ud83d\ude0a'; txt='Gut gemacht! \u00dcbe noch ein bisschen, dann sitzt es.'; }
-  else { big='\ud83d\udcaa'; txt='Weiter so! Merke dir: Nomen schreibt man gro\u00df.'; }
-  document.getElementById('rBig').textContent=big;
-  document.getElementById('rTxt').innerHTML=txt;
+
+/* ===== Hinweise: Groß- und Kleinschreibung =====
+   Strategie wie im Unterricht: Artikel-Probe (der/die/das davor?),
+   Satzanfang groß, ab Klasse 3/4: Begleiter (das, beim …) machen aus
+   Verben und Adjektiven Nomen. */
+var GK_ART={Hund:'der',Tisch:'der',Schule:'die',Blume:'die',Auto:'das',Katze:'die',Baum:'der',Fenster:'das',Vogel:'der',Garten:'der',Buch:'das',Maus:'die'};
+var GK_VERB={laufen:1,spielen:1,essen:1,singen:1,lesen:1,springen:1};
+var GK_ADJ={schnell:1,'sch\u00f6n':1,klein:1,warm:1,bunt:1,kalt:1};
+var GK_PROBE='Mach die Artikel-Probe: Passt der, die oder das davor? Dann ist es ein Nomen und wird gro\u00dfgeschrieben.';
+function gkPair(p){
+  var w=p.w;
+  if(p.note){
+    var beg=p.note.split(' ')[0];
+    return {tip:'Schau auf den Begleiter \u201e'+beg+'\u201c: Er macht aus dem Wort ein Nomen.',
+            steps:['Begleiter: '+p.note, '\u201e'+beg+'\u201c davor \u2192 hier ist es ein Nomen', 'Also gro\u00df: '+uc(w)]};
+  }
+  if(p.cap){
+    var a=GK_ART[uc(w)]||'der/die/das';
+    return {tip:GK_PROBE, steps:[a+' '+uc(w)+' \u2713 \u2013 das passt', uc(w)+' ist ein Nomen \u2192 gro\u00df']};
+  }
+  var lw=lc(w);
+  if(GK_VERB[lw]) return {tip:GK_PROBE, steps:['der '+lw+'? \u2717 \u2013 kein Begleiter passt', 'Probe: ich '+lw.slice(0,-1)+' \u2192 ein Tuwort (Verb)', 'Verben schreibt man klein: '+lw]};
+  if(GK_ADJ[lw])  return {tip:GK_PROBE, steps:['der '+lw+'? \u2717 \u2013 kein Begleiter passt', 'Probe: \u201eEs ist '+lw+'.\u201c \u2192 ein Wiewort (Adjektiv)', 'Adjektive schreibt man klein: '+lw]};
+  return {tip:GK_PROBE, steps:['der '+lw+'? \u2717', 'Kein Nomen \u2192 klein: '+lw]};
 }
+function gkSentence(sent,kind){
+  var nouns=[], xs=[];
+  sent.forEach(function(w,i){
+    if(w[1]==='N') nouns.push(uc(w[0]));
+    if(w[1]==='X'){ var prev=i>0?sent[i-1][0]:''; xs.push('\u201e'+uc(w[0])+'\u201c mit Begleiter: '+(i===1?uc(prev):lc(prev))+' '+uc(w[0])); nouns.push(uc(w[0])); }
+  });
+  var extra=xs.length?' Achtung: Steht ein Begleiter wie das oder beim davor, wird auch ein Verb oder Adjektiv zum Nomen.':'';
+  var steps=[];
+  if(kind==='fix') steps.push('Satzanfang: '+uc(sent[0][0]));
+  steps.push('Nomen: '+nouns.join(', '));
+  steps=steps.concat(xs);
+  if(kind==='fix') steps.push('Richtig: '+sent.map(function(w,i){ return mustCap(w[1],i)?uc(w[0]):lc(w[0]); }).join(' ')+'.');
+  var tip = kind==='fix'
+    ? 'Gro\u00df schreibt man das erste Wort im Satz und alle Nomen. Mach bei jedem Wort die Artikel-Probe.'
+    : 'Nomen sind Namen f\u00fcr Menschen, Tiere, Pflanzen und Dinge. Mach bei jedem Wort die Artikel-Probe.';
+  return {tip:tip+extra, steps:steps};
+}
+function hintGK(item,mode){ return mode==='pair' ? gkPair(item) : gkSentence(item,mode); }
 
 /* ===== Init ===== */
 buildTopicGrid();
+UebioIV.init({
+  hint:hintGK,
+  hintTitle:'So pr\u00fcfst du es:',
+  app:'grossklein',
+  praise:{
+    top:'Super! Du kennst dich mit der Gro\u00df- und Kleinschreibung richtig gut aus!',
+    good:'Sehr gut! Fast alles richtig \u2013 weiter so!',
+    mid:'Gut gemacht! \u00dcbe noch ein bisschen, dann sitzt es.',
+    low:'Weiter so! Merke dir: Nomen schreibt man gro\u00df.'
+  }
+});
 
 /* ===== PWA ===== */
 var manifest={name:'Gro\u00df- und Kleinschreibung',short_name:'Gro\u00df/Klein',start_url:'.',display:'standalone',background_color:'#fef2f2',theme_color:'#b91c1c',icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%23b91c1c'/%3E%3Ctext x='256' y='360' text-anchor='middle' font-size='300' font-family='sans-serif' fill='white'%3EA%3C/text%3E%3C/svg%3E",sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]};

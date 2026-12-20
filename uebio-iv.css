@@ -1,0 +1,184 @@
+/* ===========================================================================
+   uebio-iv.css  ·  Gemeinsames Aussehen aller Interaktiv-Apps
+   © 2026 Sascha Rothenburg
+
+   Einbinden NACH app-shell.css:
+       <link rel="stylesheet" href="app-shell.css">
+       <link rel="stylesheet" href="uebio-iv.css">
+   <body class="s-<fach> iv">
+
+   Farben kommen ausschließlich aus Variablen. app-shell.css setzt je Fach
+   --acc / --acc2 / --acc-soft / --acc-line, hier kommen die zusätzlichen
+   Abstufungen dazu, die die Übungsoberfläche braucht. App-eigene Elemente
+   (z.B. "Reihe füllen", Rechendreieck) bleiben im <style> der App.
+   =========================================================================== */
+
+/* ------------------------------------------------ 1 Fach-Abstufungen */
+body.iv{
+  --acc-dark:#075985;          /* kräftige Schrift, Verlaufsbeginn       */
+  --acc-pale:#f0f8ff;          /* Kartenhintergrund                      */
+  --acc-edge:#dbeafe;          /* Kartenrand, Fortschrittsbalken-Grund   */
+  --acc-off:#c3ddf0;           /* deaktivierter Knopf                    */
+  --acc-foot:#9cc0db;          /* Fußzeile                               */
+  --acc-glow:rgba(14,165,233,.30);
+  --acc-glow-soft:rgba(14,165,233,.18);
+  --iv-ink:#0c2a43;            /* Aufgabentext                           */
+  --iv-muted:#5b7185;          /* Einleitung                             */
+  --iv-sub:#6b8299;            /* Hilfetexte                             */
+  --ok:#16a34a; --ok-line:#86efac; --ok-soft:#f0fdf4;
+  --no:#dc2626; --no-line:#fca5a5; --no-soft:#fef2f2;
+}
+/* Mathe = Grundwerte oben. */
+/* Deutsch: einheitlich Rot (#b91c1c/#dc2626), ohne Blau-Mischtöne */
+body.iv.s-deutsch{
+  --acc-dark:#b91c1c; --acc-pale:#fff7f7; --acc-edge:#fee2e2; --acc-off:#f3c4c4; --acc-foot:#e6a4a4;
+  --acc-glow:rgba(220,38,38,.28); --acc-glow-soft:rgba(220,38,38,.16);
+  /* Markierung in Blau (wie die Schreiblinien), Rot bleibt für "falsch" */
+  --sel:#1d4ed8; --sel-soft:#dbeafe; --sel-ink:#1e3a8a;
+}
+/* Englisch: Violett, Werte aus der bisherigen interaktiv-english.html */
+body.iv.s-englisch{
+  --acc-dark:#6d28d9; --acc-pale:#faf8ff; --acc-edge:#ede9fe; --acc-soft:#f3eeff; --acc-line:#c4b5fd;
+  --acc-off:#d1c7ed; --acc-foot:#b8a9d9;
+  --acc-glow:rgba(124,58,237,.30); --acc-glow-soft:rgba(124,58,237,.18);
+  --iv-ink:#1e1b4b; --iv-muted:#6b7280; --iv-sub:#8b7fb0;
+}
+
+/* ------------------------------------------------ 2 Kopfzeile */
+.hdr-btns{display:flex;gap:8px;margin-top:6px;align-items:center}
+.hdr-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:rgba(255,255,255,.25);border-radius:20px;color:#fff;font-family:Nunito,sans-serif;font-size:.72rem;font-weight:800;text-decoration:none;cursor:pointer;border:none}
+.hdr-btn.hide{display:none}
+.main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px;display:flex;flex-direction:column}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ------------------------------------------------ 3 Startbildschirm */
+.intro{font-size:.92rem;color:var(--iv-muted);margin-bottom:18px;line-height:1.5;font-weight:600}
+.sect-label{font-size:.72rem;font-weight:900;color:var(--acc);text-transform:uppercase;letter-spacing:.6px;margin:14px 2px 9px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.choice{background:var(--acc-pale);border:2px solid var(--acc-edge);border-radius:16px;padding:16px 12px;cursor:pointer;text-align:center;transition:.15s;display:flex;flex-direction:column;align-items:center;gap:7px;position:relative}
+.choice:hover{border-color:var(--acc-line);transform:translateY(-2px)}
+.choice.sel{border-color:var(--acc2);background:var(--acc-soft);box-shadow:0 4px 14px var(--acc-glow-soft)}
+.choice .ico{font-size:1.9rem;line-height:1}
+.choice .nm{font-weight:800;font-size:.92rem}
+.choice .ds{font-size:.7rem;color:var(--iv-sub);font-weight:600;line-height:1.25}
+.tabs-toggle{display:flex;gap:8px;margin:0 2px 12px}
+.tabs-toggle button{flex:1;padding:10px;border:2px solid var(--acc-edge);border-radius:12px;background:var(--acc-pale);font-family:Nunito,sans-serif;font-weight:800;font-size:.85rem;color:var(--iv-muted);cursor:pointer;transition:.15s}
+.tabs-toggle button.act{background:var(--acc);border-color:var(--acc);color:#fff}
+.topic-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.topic-grid.steps{grid-template-columns:1fr 1fr}
+.topic-b{background:var(--acc-pale);border:2px solid var(--acc-edge);border-radius:13px;padding:11px 6px;cursor:pointer;text-align:center;font-weight:800;font-size:.82rem;color:var(--iv-ink);transition:.15s;position:relative}
+.topic-b:hover{border-color:var(--acc-line)}
+.topic-b.sel{border-color:var(--acc2);background:var(--acc-soft);color:var(--acc-dark)}
+.topic-b .te{display:block;font-size:1.3rem;margin-bottom:3px}
+.topic-b .td{display:block;font-size:.66rem;color:var(--iv-sub);font-weight:700;margin-top:2px}
+.start-btn{margin-top:16px;width:100%;padding:16px;border:none;border-radius:15px;background:linear-gradient(135deg,var(--acc-dark),var(--acc2));color:#fff;font-family:Nunito,sans-serif;font-size:1.05rem;font-weight:900;cursor:pointer;box-shadow:0 6px 18px var(--acc-glow)}
+.start-btn:disabled{background:var(--acc-off);box-shadow:none;cursor:not-allowed}
+
+/* Bestwert-Sterne an Themen-Kacheln (von der Engine gesetzt) */
+.iv-best{display:block;margin-top:4px;font-size:.74rem;letter-spacing:1px;line-height:1;color:#f59e0b;font-weight:900}
+.iv-best .off{color:var(--acc-edge)}
+
+/* ------------------------------------------------ 4 Fortschritt */
+.progress-wrap{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.progress-bar{flex:1;height:10px;background:var(--acc-edge);border-radius:6px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc-line));border-radius:6px;transition:width .35s ease;width:0%}
+.progress-txt{font-size:.78rem;font-weight:800;color:var(--acc);white-space:nowrap}
+.score-pill{font-size:.78rem;font-weight:800;color:var(--ok);white-space:nowrap}
+
+/* ------------------------------------------------ 5 Aufgabe */
+.q-card{flex:1;display:flex;flex-direction:column}
+.q-prompt{font-size:.82rem;font-weight:800;color:var(--iv-sub);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.task-big{text-align:center;font-size:3.2rem;font-weight:900;color:var(--acc-dark);margin:18px 0 4px;letter-spacing:1px}
+.task-sub{text-align:center;font-size:.9rem;color:var(--iv-sub);font-weight:700;margin-bottom:8px}
+
+/* Antwort wählen */
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.quiz-opt{background:var(--acc-pale);border:2.5px solid var(--acc-edge);border-radius:16px;padding:22px 12px;cursor:pointer;text-align:center;font-weight:900;font-size:1.7rem;color:var(--iv-ink);transition:.12s}
+.quiz-opt:hover{border-color:var(--acc-line)}
+.quiz-opt.sel{border-color:var(--acc2);background:var(--acc-soft);transform:scale(1.03)}
+.quiz-opt.ok{border-color:var(--ok-line);background:var(--ok-soft);color:var(--ok)}
+.quiz-opt.no{border-color:var(--no-line);background:var(--no-soft);color:var(--no)}
+.quiz-opt.disabled{cursor:default;pointer-events:none}
+
+/* Zuordnen */
+.match-cols{display:flex;gap:14px;flex:1}
+.match-col{flex:1;display:flex;flex-direction:column;gap:7px}
+.match-item{background:var(--acc-pale);border:2.5px solid var(--acc-edge);border-radius:13px;padding:7px 12px;cursor:pointer;font-weight:800;font-size:1.05rem;text-align:center;display:flex;align-items:center;justify-content:center;min-height:46px;transition:.12s}
+.match-item.sel{border-color:var(--acc2);background:var(--acc-soft);transform:scale(1.03)}
+.match-item.done{border-color:var(--ok-line);background:var(--ok-soft);color:var(--ok);cursor:default;opacity:.75}
+.match-item.wrong{border-color:var(--no-line);background:var(--no-soft);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+/* Zahlen-Chips */
+.chip-pool{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:10px}
+.num-chip{min-width:52px;height:50px;padding:0 10px;border-radius:12px;border:2.5px solid var(--acc-edge);background:#fff;font-weight:900;font-size:1.3rem;color:var(--iv-ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.12s}
+.num-chip:hover{border-color:var(--acc-line)}
+.num-chip.used{opacity:.35;pointer-events:none}
+/* Auswahl: eigene Farbe, damit sie nie mit Falsch (rot) verwechselt wird */
+.num-chip.filled{border-color:var(--sel,var(--acc2));background:var(--sel-soft,var(--acc-soft));color:var(--sel-ink,var(--acc-dark));transform:scale(1.04)}
+.num-chip.ok{border-color:var(--ok-line);background:var(--ok-soft);color:var(--ok)}
+.num-chip.no{border-color:var(--no-line);background:var(--no-soft);color:var(--no)}
+.num-chip.disabled{cursor:default}
+
+/* Eintippen */
+.type-input{width:100%;padding:15px;border:2.5px solid var(--acc-edge);border-radius:14px;font-family:Nunito,sans-serif;font-size:1.6rem;font-weight:900;text-align:center;color:var(--iv-ink);background:var(--acc-pale);outline:none;-webkit-user-select:text;user-select:text}
+.type-input:focus{border-color:var(--acc2)}
+.type-input.ok{border-color:var(--ok-line);background:var(--ok-soft);color:var(--ok)}
+.type-input.no{border-color:var(--no-line);background:var(--no-soft);color:var(--no)}
+
+/* ------------------------------------------------ 6 Rückmeldung + Knöpfe */
+.feedback{text-align:center;font-weight:900;font-size:1.15rem;min-height:30px;margin:14px 0 4px;opacity:0;transition:.2s}
+.feedback.show{opacity:1}
+.feedback.ok{color:var(--ok)}
+.feedback.no{color:var(--no)}
+.q-actions{display:flex;gap:10px;margin-top:auto;padding-top:14px}
+.act-btn{flex:1;padding:15px;border:none;border-radius:14px;font-family:Nunito,sans-serif;font-size:1rem;font-weight:900;cursor:pointer}
+.act-primary{background:linear-gradient(135deg,var(--acc-dark),var(--acc2));color:#fff}
+.act-primary:disabled{background:var(--acc-off);cursor:not-allowed}
+.act-ghost{background:var(--acc-soft);color:var(--acc);border:2px solid var(--acc-edge)}
+
+/* Tastatur-Bedienung sichtbar machen (nur bei Tab/Enter, nicht bei Touch) */
+.choice:focus-visible,.topic-b:focus-visible,.quiz-opt:focus-visible,.act-btn:focus-visible,
+.start-btn:focus-visible,.tabs-toggle button:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+
+/* ------------------------------------------------ 7 Ergebnis */
+.result{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.result .big{font-size:4.5rem;line-height:1}
+.result .rscore{font-size:2.2rem;font-weight:900;color:var(--acc)}
+.result .rtxt{font-size:1.05rem;font-weight:700;color:var(--iv-muted);max-width:300px;line-height:1.5}
+.result .rstars{font-size:2rem;letter-spacing:4px}
+.result-actions{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:10px}
+.foot{text-align:center;font-size:.66rem;color:var(--acc-foot);padding:10px;font-weight:600}
+
+/* Rückblick: Aufgaben, die noch nicht saßen (von der Engine gefüllt) */
+.iv-review{width:100%;background:var(--acc-pale);border:2px solid var(--acc-edge);border-radius:16px;padding:12px 14px;text-align:left}
+.iv-review[hidden]{display:none}
+.iv-review-h{font-size:.72rem;font-weight:900;color:var(--acc);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+.iv-review-list{display:flex;flex-wrap:wrap;gap:7px}
+.iv-miss{background:#fff;border:2px solid var(--no-line);color:var(--iv-ink);border-radius:10px;padding:5px 10px;font-weight:800;font-size:.92rem}
+.iv-more{color:var(--iv-sub);font-weight:800;font-size:.85rem;align-self:center}
+.iv-newbest{font-size:.82rem;font-weight:900;color:#b45309;background:#fef3c7;border-radius:20px;padding:4px 12px}
+.iv-newbest[hidden]{display:none}
+
+/* ------------------------------------------------ 8 Hinweise
+   Bewusst neutral-warm (Bernstein) statt Fachfarbe: Hilfe soll sich in
+   jedem Fach gleich anfühlen und nicht mit Richtig/Falsch verwechselt werden. */
+.iv-hint{margin-top:14px}
+/* Mit Tipp-Bereich wächst die Karte nicht mehr: Tipp sitzt direkt unter der
+   Aufgabe, die Knöpfe bleiben über .q-actions{margin-top:auto} unten. */
+body.iv .q-card:has(+ .iv-hint:not([hidden])){flex:0 0 auto}
+.iv-hint[hidden]{display:none}
+.iv-hint-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:20px;border:2px solid #fde68a;background:#fffbeb;color:#92400e;font-family:Nunito,sans-serif;font-weight:800;font-size:.85rem;cursor:pointer}
+.iv-hint-btn[hidden]{display:none}
+.iv-hint-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.iv-hint-panel{background:#fffbeb;border:2px solid #fde68a;border-radius:14px;padding:12px 14px;animation:fade .25s ease}
+.iv-hint-panel[hidden]{display:none}
+.iv-hint-tip{font-weight:800;color:#92400e;font-size:.98rem;line-height:1.45}
+.iv-hint-h{margin-top:10px;font-size:.72rem;font-weight:900;color:#b45309;text-transform:uppercase;letter-spacing:.6px}
+.iv-hint-steps{list-style:none;margin-top:6px;display:flex;flex-direction:column;gap:5px}
+.iv-hint-steps li{font-weight:900;font-size:1.2rem;color:var(--iv-ink);opacity:0;animation:ivstep .35s ease forwards}
+@keyframes ivstep{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.iv-hint-steps li{animation:none;opacity:1}}
+.iv-miss.tip{border-color:#fde68a}
+.iv-miss small{font-size:.75rem}
+.quiz-opt.no.disabled{opacity:.6}

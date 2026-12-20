@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="fonts.css">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stellenwerte">
+<meta name="theme-color" content="#0369a1">
+<title>Stellenwerttafel interaktiv – Zahlen legen, ablesen, bündeln | Übio</title>
+<meta name="description" content="Stellenwerte interaktiv üben: Zahlen mit Material in die Stellenwerttafel legen, ablesen, bündeln und Stellenwerte bestimmen. Kostenlos, ohne Anmeldung.">
+<link rel="canonical" href="https://uebio.de/interaktiv-stellenwert.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Übio">
+<meta property="og:url" content="https://uebio.de/interaktiv-stellenwert.html">
+<meta property="og:title" content="Stellenwerttafel interaktiv – Zahlen legen, ablesen, bündeln | Übio">
+<meta property="og:description" content="Stellenwerte interaktiv üben: Zahlen mit Material in die Stellenwerttafel legen, ablesen, bündeln und Stellenwerte bestimmen. Kostenlos, ohne Anmeldung.">
+<meta property="og:image" content="https://uebio.de/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="app-shell.css">
+<link rel="stylesheet" href="uebio-iv.css?v=1.4">
+<style>
+/* Nur app-eigene Elemente – Gemeinsames steht in uebio-iv.css */
+/* Stellenwerttafel */
+.sw-target{text-align:center;font-size:2.6rem;font-weight:900;color:var(--acc-dark);margin:6px 0 10px;letter-spacing:.5px;white-space:nowrap}
+.sw-target .hl{color:#d97706;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.sw{display:grid;gap:5px;margin:4px 0 2px}
+.sw-col{display:flex;flex-direction:column;min-width:0}
+.sw-h{background:var(--acc);color:#fff;font-weight:900;font-size:.95rem;text-align:center;padding:6px 0;border-radius:10px 10px 0 0}
+.sw-cell{flex:1;min-height:128px;border:2.5px solid var(--acc);border-top:none;border-radius:0 0 10px 10px;background:#fff;padding:6px 3px;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:3px;transition:.12s}
+.sw-cell.tap{cursor:pointer}
+.sw-cell.tap:active{background:var(--acc-pale)}
+.sw-cell.over{background:#fffbeb;border-color:#f59e0b}
+.sw-cell.ok{border-color:var(--ok);background:var(--ok-soft)}
+.sw-cell.no{border-color:var(--no);background:var(--no-soft)}
+.sw-cnt{text-align:center;font-weight:900;font-size:1.35rem;color:var(--iv-ink);margin-top:4px;min-height:1.6rem}
+.sw-btns{display:flex;gap:3px;margin-top:4px}
+.sw-btn{flex:1;min-width:0;height:38px;border-radius:10px;border:2px solid var(--acc-edge);background:var(--acc-pale);font-family:Nunito,sans-serif;font-weight:900;font-size:1.25rem;color:var(--acc);cursor:pointer;padding:0}
+.sw-btn:active{background:var(--acc-soft)}
+.sw-btn:disabled{opacity:.35;cursor:default}
+.sw-bundle{margin-top:4px;width:100%;min-height:38px;border-radius:10px;border:2px solid #f59e0b;background:#fffbeb;color:#92400e;font-family:Nunito,sans-serif;font-weight:900;font-size:.72rem;line-height:1.1;cursor:pointer;padding:3px 2px}
+.sw-bundle[hidden]{display:none}
+.sw-note{text-align:center;font-size:.8rem;font-weight:700;color:var(--iv-sub);margin-top:8px;min-height:1.1rem}
+/* Material */
+.m-cube{width:12px;height:12px;background:#7dd3fc;border:1.5px solid var(--acc);border-radius:2px;flex:0 0 auto}
+.m-rod{width:10px;height:56px;flex:0 0 auto;background:repeating-linear-gradient(to bottom,#7dd3fc 0,#7dd3fc 4.1px,var(--acc) 4.1px,var(--acc) 5.6px);border:1.5px solid var(--acc);border-radius:2px}
+.m-plate{width:30px;height:30px;flex:0 0 auto;border:1.5px solid var(--acc);border-radius:2px;background-color:#7dd3fc;background-image:linear-gradient(to right,rgba(3,105,161,.55) 1px,transparent 1px),linear-gradient(to bottom,rgba(3,105,161,.55) 1px,transparent 1px);background-size:2.7px 2.7px}
+.m-dot{width:13px;height:13px;border-radius:50%;background:var(--acc);flex:0 0 auto}
+.sw.k6 .m-dot{width:11px;height:11px}
+.sw.k6 .sw-h{font-size:.78rem}
+.sw-in{margin-top:12px}
+</style>
+<script src="uebio-iv.js?v=1.4"></script>
+<script src="back-button.js"></script>
+</head>
+<body class="s-mathe iv">
+<div class="app">
+<div class="hdr">
+  <h1>&#x1F522; Stellenwerte</h1>
+  <p>Interaktives &Uuml;ben</p>
+  <div class="hdr-btns">
+    <a class="hdr-btn" href="interaktiv.html#acc-mathe">&#x2190; Zur&uuml;ck</a>
+    <a class="hdr-btn" href="index.html">&#x1F3E0; Hauptmen&uuml;</a>
+  </div>
+</div>
+<div class="main">
+
+  <!-- START -->
+  <div class="screen active" id="scr-start">
+    <p class="intro">Lege Zahlen mit Material in die Stellenwerttafel, lies sie ab und b&uuml;ndle. Du bekommst sofort R&uuml;ckmeldung. &#x1F31F;</p>
+    <div class="sect-label">&Uuml;bungsart</div>
+    <div class="cards" id="modeCards">
+      <div class="choice" data-mode="build"><span class="ico">&#x1F9F1;</span><span class="nm">Zahl legen</span><span class="ds">Material in die Tafel legen</span></div>
+      <div class="choice" data-mode="read"><span class="ico">&#x1F440;</span><span class="nm">Zahl ablesen</span><span class="ds">Welche Zahl liegt in der Tafel?</span></div>
+      <div class="choice" data-mode="bundle"><span class="ico">&#x1F501;</span><span class="nm">B&uuml;ndeln</span><span class="ds">10 Einer sind 1 Zehner</span></div>
+      <div class="choice" data-mode="value"><span class="ico">&#x1F3AF;</span><span class="nm">Stellenwert</span><span class="ds">Welchen Wert hat die Ziffer?</span></div>
+    </div>
+    <div class="sect-label">Zahlenraum</div>
+    <div class="topic-grid steps" id="topicGrid"></div>
+    <button class="start-btn" id="startBtn" disabled>Los geht's!</button>
+  </div>
+
+  <!-- ÜBUNG -->
+  <div class="screen" id="scr-quiz">
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+      <div class="progress-txt" id="progTxt">1/10</div>
+      <div class="score-pill" id="scorePill">&#x2713; 0</div>
+    </div>
+    <div class="q-card" id="qCard"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="q-actions" id="qActions"></div>
+  </div>
+
+  <!-- ERGEBNIS -->
+  <div class="screen" id="scr-result">
+    <div class="result">
+      <div class="big" id="rBig">&#x1F389;</div>
+      <div class="rstars" id="rStars"></div>
+      <div class="rscore" id="rScore">8 / 10</div>
+      <div class="rtxt" id="rTxt"></div>
+      <div class="result-actions">
+        <button class="act-btn act-primary" id="againBtn">Nochmal &uuml;ben</button>
+        <button class="act-btn act-ghost" id="menuBtn">Zur&uuml;ck zum Men&uuml;</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+<script>
+
+/* ===== Stellen ===== */
+/* Stelle k: 0=E, 1=Z, 2=H, 3=T, 4=ZT, 5=HT */
+var PL=['E','Z','H','T','ZT','HT'];
+var PLF=['Einer','Zehner','Hunderter','Tausender','Zehntausender','Hunderttausender'];
+var POW=[1,10,100,1000,10000,100000];
+
+/* Zahlenräume: k = Anzahl Stellen, mat = echtes Material (sonst Plättchen) */
+var TOPICS={
+  zr100:  {label:'Bis 100',       emoji:'\ud83d\udfe2', k:2, min:10,    max:99,     mat:true,  desc:'Z \u00b7 E'},
+  zr1000: {label:'Bis 1\u00a0000',     emoji:'\ud83d\udfe1', k:3, min:100,   max:999,    mat:true,  desc:'H \u00b7 Z \u00b7 E'},
+  zr10000:{label:'Bis 10\u00a0000',    emoji:'\ud83d\udfe0', k:4, min:1000,  max:9999,   mat:false, desc:'T \u00b7 H \u00b7 Z \u00b7 E'},
+  zr1m:   {label:'Bis 1 Million', emoji:'\ud83d\udd34', k:6, min:100000,max:999999, mat:false, desc:'HT \u00b7 ZT \u00b7 T \u00b7 H \u00b7 Z \u00b7 E'}
+};
+var TOPIC_ORDER=['zr100','zr1000','zr10000','zr1m'];
+var N_PER_ROUND=8;
+
+/* ===== Hilfsfunktionen ===== */
+function ri(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function digits(n,k){ var d=[]; for(var i=0;i<k;i++){ d.push(Math.floor(n/POW[i])%10); } return d; }
+function valueOf(cnt){ var v=0; for(var i=0;i<cnt.length;i++) v+=cnt[i]*POW[i]; return v; }
+/* Zahl mit Lücken-Abstand: 4 738, 347 821 (geschütztes Leerzeichen) */
+function fmt(n){ var s=String(n); if(s.length<5) return s; return s.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0'); }
+
+/* Zufallszahl; in etwa jeder dritten Aufgabe eine Null in einer inneren Stelle –
+   gerade die Null ist beim Stellenwert die typische Fehlerquelle. */
+function genN(top){
+  var n=ri(top.min,top.max);
+  if(top.k>2 && Math.random()<0.35){
+    var d=digits(n,top.k), p=ri(0,top.k-2); d[p]=0; n=valueOf(d);
+  }
+  return n;
+}
+
+/* ===== Aufgaben ===== */
+function makeTask(mode,top){
+  var n=genN(top);
+  if(mode==='bundle'){
+    /* Standardzahl "entbündeln": 1 höhere Einheit wird zu 10 niedrigeren */
+    var cnt=digits(n,top.k), tries=0, done=0, want=(top.k>=3&&Math.random()<0.4)?2:1;
+    while(done<want && tries<30){
+      tries++;
+      var p=ri(0,top.k-2);
+      if(cnt[p+1]>=1 && cnt[p]<10 && (p+1<top.k-1 || cnt[p+1]>1)){ cnt[p+1]--; cnt[p]+=10; done++; }
+    }
+    if(!done) return null;
+    return {n:n, cnt:cnt};
+  }
+  if(mode==='value'){
+    var d=digits(n,top.k), cand=[];
+    for(var i=0;i<top.k;i++) if(d[i]>0) cand.push(i);
+    var pos=cand[ri(0,cand.length-1)];
+    return {n:n, pos:pos, digit:d[pos]};
+  }
+  return {n:n};
+}
+function makeQueue(){
+  var top=TOPICS[state.topic], out=[], seen={}, guard=0;
+  while(out.length<N_PER_ROUND && guard<500){
+    guard++;
+    var t=makeTask(state.mode,top); if(!t) continue;
+    var key=t.n+'|'+(t.pos!=null?t.pos:'')+'|'+(t.cnt?t.cnt.join(','):'');
+    if(seen[key]) continue; seen[key]=1; out.push(t);
+  }
+  return out;
+}
+
+/* ===== Zustand ===== */
+var state={mode:null,topic:null,queue:[],idx:0,score:0,total:0,answered:false};
+var sw={cnt:[],k:0,mat:true,edit:false,bundle:false};   /* aktuelle Tafel */
+
+/* ===== Startbildschirm ===== */
+function buildTopicGrid(){
+  var g=document.getElementById('topicGrid'); g.innerHTML='';
+  TOPIC_ORDER.forEach(function(k){
+    var m=TOPICS[k];
+    var b=document.createElement('div'); b.className='topic-b'; b.dataset.topic=k;
+    b.innerHTML='<span class="te">'+m.emoji+'</span>'+m.label+'<span class="td">'+m.desc+'</span>';
+    b.addEventListener('click',function(){
+      document.querySelectorAll('#topicGrid .topic-b').forEach(function(x){x.classList.remove('sel');});
+      b.classList.add('sel'); state.topic=k; checkStartReady();
+    });
+    g.appendChild(b);
+  });
+}
+document.querySelectorAll('#modeCards .choice').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('#modeCards .choice').forEach(function(x){x.classList.remove('sel');});
+    c.classList.add('sel'); state.mode=c.dataset.mode; checkStartReady();
+  });
+});
+document.getElementById('menuBtn').addEventListener('click',function(){ show('scr-start'); });
+document.getElementById('startBtn').addEventListener('click',startQuiz);
+document.getElementById('againBtn').addEventListener('click',startQuiz);
+
+function startQuiz(){
+  state.queue=makeQueue();
+  state.idx=0; state.score=0; state.total=state.queue.length; state.answered=false;
+  show('scr-quiz');
+  renderQuestion();
+}
+
+/* ===== Tafel zeichnen ===== */
+function matItem(k){
+  var c='m-dot';
+  if(sw.mat) c = k===0?'m-cube' : k===1?'m-rod' : 'm-plate';
+  return '<span class="'+c+'"></span>';
+}
+function buildTafel(card){
+  var wrap=document.createElement('div');
+  wrap.className='sw k'+sw.k; wrap.id='swTafel';
+  wrap.style.gridTemplateColumns='repeat('+sw.k+',1fr)';
+  for(var k=sw.k-1;k>=0;k--){
+    (function(k){
+      var col=document.createElement('div'); col.className='sw-col';
+      col.innerHTML='<div class="sw-h" title="'+PLF[k]+'">'+PL[k]+'</div>'+
+        '<div class="sw-cell" id="swCell'+k+'"></div>'+
+        (sw.edit?'<div class="sw-cnt" id="swCnt'+k+'"></div><div class="sw-btns"><button type="button" class="sw-btn" data-d="-1" aria-label="'+PLF[k]+' weniger">\u2212</button><button type="button" class="sw-btn" data-d="1" aria-label="'+PLF[k]+' mehr">+</button></div>':'')+
+        (sw.bundle&&k<sw.k-1?'<button type="button" class="sw-bundle" id="swB'+k+'" hidden>10 '+PL[k]+' \u2192 1 '+PL[k+1]+'</button>':'');
+      if(sw.edit){
+        col.querySelector('.sw-cell').classList.add('tap');
+        col.querySelector('.sw-cell').addEventListener('click',function(){ change(k,1); });
+        col.querySelectorAll('.sw-btn').forEach(function(b){ b.addEventListener('click',function(){ change(k,parseInt(b.dataset.d,10)); }); });
+      }
+      if(sw.bundle&&k<sw.k-1){
+        col.querySelector('.sw-bundle').addEventListener('click',function(){ bundleUp(k); });
+      }
+      wrap.appendChild(col);
+    })(k);
+  }
+  card.appendChild(wrap);
+  paintTafel();
+}
+function paintTafel(){
+  for(var k=0;k<sw.k;k++){
+    var c=sw.cnt[k], html='';
+    for(var i=0;i<c;i++) html+=matItem(k);
+    var cell=document.getElementById('swCell'+k);
+    cell.innerHTML=html;
+    cell.classList.toggle('over', sw.bundle && c>9);
+    var cn=document.getElementById('swCnt'+k); if(cn) cn.textContent=c;
+    if(sw.edit){
+      var bs=cell.parentNode.querySelectorAll('.sw-btn');
+      bs[0].disabled=(c<=0||state.answered); bs[1].disabled=(c>=9||state.answered);
+    }
+    var bb=document.getElementById('swB'+k); if(bb) bb.hidden=!(c>=10)||state.answered;
+  }
+}
+function clearMarks(){ document.querySelectorAll('.sw-cell').forEach(function(c){ c.classList.remove('ok','no'); }); }
+function change(k,d){
+  if(state.answered) return;
+  var v=sw.cnt[k]+d; if(v<0||v>9) return;
+  sw.cnt[k]=v; clearMarks(); paintTafel();
+}
+function bundleUp(k){
+  if(state.answered || sw.cnt[k]<10) return;
+  sw.cnt[k]-=10; sw.cnt[k+1]+=1; paintTafel(); updateBundleNote();
+}
+function overflow(){ for(var k=0;k<sw.k;k++) if(sw.cnt[k]>9) return k; return -1; }
+
+/* ===== Frage rendern ===== */
+function renderQuestion(){
+  updateProgress();
+  clearFeedback();
+  var card=document.getElementById('qCard'), actions=document.getElementById('qActions');
+  card.innerHTML=''; actions.innerHTML='';
+  var top=TOPICS[state.topic], t=state.queue[state.idx];
+  sw={k:top.k, mat:top.mat, edit:false, bundle:false, cnt:[]};
+  if(state.mode==='build') renderBuild(card,actions,t);
+  else if(state.mode==='read') renderRead(card,actions,t);
+  else if(state.mode==='bundle') renderBundle(card,actions,t);
+  else renderValue(card,actions,t);
+}
+function addPrompt(card,txt){ var p=document.createElement('div'); p.className='q-prompt'; p.innerHTML=txt; card.appendChild(p); }
+function addBig(card,html){ var d=document.createElement('div'); d.className='sw-target'; d.innerHTML=html; card.appendChild(d); }
+function nextBtn(){
+  var act=document.getElementById('qActions'); act.innerHTML='';
+  var b=document.createElement('button'); b.className='act-btn act-primary';
+  b.textContent=(state.idx+1>=state.total)?'Ergebnis':'Weiter';
+  b.addEventListener('click',nextQuestion); act.appendChild(b);
+}
+function checkBtn(actions,fn,id){
+  var b=document.createElement('button'); b.className='act-btn act-primary'; b.textContent='Pr\u00fcfen';
+  if(id) b.id=id;
+  b.addEventListener('click',fn); actions.appendChild(b); return b;
+}
+var NOCH='\u274c Noch nicht. Lies den Tipp und versuch es nochmal!';
+function finish(ok,label,msgOk,msgNo){
+  state.answered=true;
+  var clean=ok&&!ivAssisted();
+  if(clean) state.score++;
+  ivLog(clean,label,ok&&!clean?'tip':null);
+  setFeedback(ok, ok?(clean?'\u2705 '+msgOk:'\u2705 '+msgOk+' (mit Tipp)') : '\u274c '+msgNo);
+  nextBtn();
+}
+
+/* ---------- 1) ZAHL LEGEN ---------- */
+function renderBuild(card,actions,t){
+  addPrompt(card,'Lege die Zahl in die Stellenwerttafel');
+  addBig(card,fmt(t.n));
+  sw.edit=true; for(var k=0;k<sw.k;k++) sw.cnt.push(0);
+  buildTafel(card);
+  var n=document.createElement('div'); n.className='sw-note';
+  n.textContent='Tippe in eine Spalte oder nutze \u2212 und +.'; card.appendChild(n);
+  checkBtn(actions,function(){ checkBuild(t); });
+}
+function checkBuild(t){
+  if(state.answered) return;
+  var d=digits(t.n,sw.k), wrong=[];
+  for(var k=0;k<sw.k;k++) if(sw.cnt[k]!==d[k]) wrong.push(k);
+  var ok=!wrong.length;
+  var r=ivCheck(ok);
+  if(r==='retry'){
+    clearMarks(); wrong.forEach(function(k){ document.getElementById('swCell'+k).classList.add('no'); });
+    setFeedback(false,NOCH); return;
+  }
+  clearMarks();
+  for(var k2=0;k2<sw.k;k2++){
+    var good=(sw.cnt[k2]===d[k2]);
+    document.getElementById('swCell'+k2).classList.add(good?'ok':'no');
+    sw.cnt[k2]=d[k2];
+  }
+  paintTafel();
+  finish(ok, fmt(t.n)+' legen', 'Richtig gelegt!', 'So liegt die '+fmt(t.n)+' richtig.');
+  paintTafel();
+}
+
+/* ---------- 2) ZAHL ABLESEN ---------- */
+function numberInput(card,onEnter){
+  var inp=document.createElement('input');
+  inp.className='type-input sw-in'; inp.id='swInput'; inp.type='text';
+  inp.setAttribute('inputmode','numeric'); inp.setAttribute('pattern','[0-9]*');
+  inp.autocomplete='off'; inp.setAttribute('autocorrect','off'); inp.setAttribute('autocapitalize','off'); inp.spellcheck=false;
+  inp.placeholder='?';
+  inp.addEventListener('input',function(){ var v=inp.value.replace(/[^0-9]/g,'').slice(0,7); inp.value= v==='' ? '' : fmt(parseInt(v,10)); });
+  inp.addEventListener('keydown',function(e){ if(e.key==='Enter') onEnter(); });
+  card.appendChild(inp);
+  return inp;
+}
+function readVal(inp){ var v=inp.value.replace(/[^0-9]/g,''); return v===''?null:parseInt(v,10); }
+function retryInput(inp){
+  inp.className='type-input sw-in no'; inp.value='';
+  inp.addEventListener('input',function f(){ inp.className='type-input sw-in'; inp.removeEventListener('input',f); });
+  try{ inp.focus(); }catch(e){}
+}
+function renderRead(card,actions,t){
+  addPrompt(card,'Welche Zahl liegt in der Tafel?');
+  sw.cnt=digits(t.n,sw.k);
+  buildTafel(card);
+  var inp=numberInput(card,function(){ checkRead(t,inp); });
+  checkBtn(actions,function(){ checkRead(t,inp); });
+}
+function checkRead(t,inp){
+  if(state.answered) return;
+  var v=readVal(inp); if(v===null) return;
+  var ok=(v===t.n);
+  if(ivCheck(ok)==='retry'){ retryInput(inp); setFeedback(false,NOCH); return; }
+  inp.className='type-input sw-in '+(ok?'ok':'no'); inp.blur();
+  finish(ok, fmt(t.n)+' ablesen', 'Richtig! Das ist die '+fmt(t.n)+'.', 'Das ist die '+fmt(t.n)+'.');
+}
+
+/* ---------- 3) BÜNDELN ---------- */
+function cntText(cnt){
+  var p=[]; for(var k=cnt.length-1;k>=0;k--){ if(cnt[k]) p.push(cnt[k]+' '+PL[k]); }
+  return p.join(' ');
+}
+function updateBundleNote(){
+  var n=document.getElementById('swNote'), inp=document.getElementById('swInput');
+  var o=overflow();
+  if(o>=0){
+    n.textContent='In der '+PL[o]+'-Spalte liegen '+sw.cnt[o]+'. Tausche 10 '+PLF[o]+' gegen 1 '+PLF[o+1]+'.';
+    inp.disabled=true; inp.placeholder='erst b\u00fcndeln';
+  } else {
+    n.textContent='Gut geb\u00fcndelt! Welche Zahl ist das?';
+    inp.disabled=false; inp.placeholder='?';
+  }
+}
+function renderBundle(card,actions,t){
+  addPrompt(card,'B\u00fcndle, bis in jeder Spalte h\u00f6chstens 9 liegen');
+  sw.bundle=true; sw.cnt=t.cnt.slice();
+  buildTafel(card);
+  var n=document.createElement('div'); n.className='sw-note'; n.id='swNote'; card.appendChild(n);
+  var inp=numberInput(card,function(){ checkBundle(t,inp); });
+  checkBtn(actions,function(){ checkBundle(t,inp); });
+  updateBundleNote();
+}
+function checkBundle(t,inp){
+  if(state.answered) return;
+  if(overflow()>=0){ setFeedback(false,'Erst b\u00fcndeln: In einer Spalte liegen mehr als 9.'); return; }
+  var v=readVal(inp); if(v===null) return;
+  var ok=(v===t.n);
+  if(ivCheck(ok)==='retry'){ retryInput(inp); setFeedback(false,NOCH); return; }
+  inp.className='type-input sw-in '+(ok?'ok':'no'); inp.blur();
+  finish(ok, cntText(t.cnt)+' = '+fmt(t.n), 'Richtig geb\u00fcndelt: '+fmt(t.n)+'!', 'Geb\u00fcndelt ist das die '+fmt(t.n)+'.');
+}
+
+/* ---------- 4) STELLENWERT ---------- */
+function renderValue(card,actions,t){
+  addPrompt(card,'Welchen Wert hat die markierte Ziffer?');
+  var s=String(t.n), L=s.length, html='', idxFromLeft=L-1-t.pos;
+  for(var i=0;i<L;i++){
+    if(L>=5 && i>0 && (L-i)%3===0) html+='\u00a0';
+    html+= i===idxFromLeft ? '<span class="hl">'+s[i]+'</span>' : s[i];
+  }
+  addBig(card,html);
+  /* Antworten: der Ziffernwert an benachbarten Stellen, mindestens 3, höchstens 4 */
+  var K=Math.max(sw.k,3), opts=[];
+  for(var k=0;k<K;k++) opts.push(t.digit*POW[k]);
+  var lo=Math.max(0,Math.min(t.pos-1,K-4)), pick=opts.slice(lo,lo+4);
+  var box=document.createElement('div'); box.className='quiz-opts'; box.id='quizOpts';
+  shuffle(pick).forEach(function(v){
+    var d=document.createElement('div'); d.className='quiz-opt'; d.textContent=fmt(v);
+    d.addEventListener('click',function(){ checkValue(d,v,t); });
+    box.appendChild(d);
+  });
+  card.appendChild(box);
+}
+function checkValue(el,v,t){
+  if(state.answered) return;
+  var right=t.digit*POW[t.pos], ok=(v===right);
+  if(ivCheck(ok)==='retry'){ el.classList.add('no','disabled'); setFeedback(false,NOCH); return; }
+  document.querySelectorAll('#quizOpts .quiz-opt').forEach(function(x){
+    x.classList.add('disabled'); if(x.textContent===fmt(right)) x.classList.add('ok');
+  });
+  if(!ok) el.classList.add('no');
+  finish(ok, 'Die '+t.digit+' in '+fmt(t.n)+' = '+fmt(right), 'Richtig! '+t.digit+' '+PLF[t.pos]+' = '+fmt(right), 'Die '+t.digit+' steht bei den '+PLF[t.pos]+'n: '+fmt(right));
+}
+
+/* ===== Hinweise ===== */
+function plFull(k){ return PLF[k]; }
+function decompSteps(n,k){
+  var d=digits(n,k), st=[], parts=[];
+  for(var i=k-1;i>=0;i--){
+    st.push(d[i]+' '+PL[i]+' = '+fmt(d[i]*POW[i]));
+    if(d[i]) parts.push(fmt(d[i]*POW[i]));
+  }
+  st.push(parts.length>1 ? parts.join(' + ')+' = '+fmt(n) : 'Zusammen: '+fmt(n));
+  return st;
+}
+function hintSW(t,mode){
+  var k=TOPICS[state.topic].k, d=digits(t.n,k), hi=k-1;
+  if(mode==='build'){
+    /* höchste Stelle, die noch nicht stimmt */
+    var w=hi;
+    for(var i=hi;i>=0;i--){ if(sw.cnt[i]!==d[i]){ w=i; break; } }
+    var tip=d[w]===0
+      ? 'Schau auf die '+plFull(w)+': In '+fmt(t.n)+' steht dort eine 0 \u2013 die Spalte bleibt leer.'
+      : 'Schau auf die '+plFull(w)+': In '+fmt(t.n)+' stehen '+d[w]+' '+plFull(w)+'.';
+    return {tip:tip, steps:decompSteps(t.n,k)};
+  }
+  if(mode==='read'){
+    return {tip:'Z\u00e4hle jede Spalte und beginne bei der gr\u00f6\u00dften Stelle: '+d[hi]+' '+plFull(hi)+' sind '+fmt(d[hi]*POW[hi])+'.', steps:decompSteps(t.n,k)};
+  }
+  if(mode==='bundle'){
+    var st=[], lo=-1;
+    for(var j=0;j<k;j++) if(t.cnt[j]>9){ st.push(t.cnt[j]+' '+PL[j]+' = 1 '+PL[j+1]+' + '+(t.cnt[j]-10)+' '+PL[j]); if(lo<0) lo=j; }
+    if(lo<0) lo=0;
+    st.push('Geb\u00fcndelt: '+cntText(d)+'');
+    st=st.concat(decompSteps(t.n,k).slice(-1));
+    return {tip:'Immer 10 '+plFull(lo)+' sind 1 '+plFull(lo+1)+'. Tippe auf den gelben Knopf unter der Spalte.', steps:st};
+  }
+  if(mode==='value'){
+    return {tip:'Die '+t.digit+' steht bei den '+plFull(t.pos)+'n. Ein '+plFull(t.pos)+' ist '+fmt(POW[t.pos])+'.', steps:[t.digit+' '+PL[t.pos]+' = '+t.digit+' \u00d7 '+fmt(POW[t.pos]), '= '+fmt(t.digit*POW[t.pos])]};
+  }
+  return null;
+}
+
+/* ===== Init ===== */
+buildTopicGrid();
+UebioIV.init({
+  app:'stellenwert',
+  hint:hintSW,
+  praise:{
+    top:'Super! Du kennst dich mit Stellenwerten richtig gut aus!',
+    good:'Sehr gut! Fast alles richtig \u2013 weiter so!',
+    mid:'Gut gemacht! &Uuml;be noch ein bisschen, dann sitzt es.',
+    low:'Weiter so! Tipp: Beginne immer bei der gr&ouml;&szlig;ten Stelle.'
+  }
+});
+
+/* ===== PWA ===== */
+var manifest={name:'Stellenwerte',short_name:'Stellenwerte',start_url:'.',display:'standalone',background_color:'#eff6ff',theme_color:'#0369a1',icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%230369a1'/%3E%3Ctext x='256' y='340' text-anchor='middle' font-size='220' font-family='sans-serif' fill='white'%3EHZE%3C/text%3E%3C/svg%3E",sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]};
+var mblob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
+var mlink=document.createElement('link');mlink.rel='manifest';mlink.href=URL.createObjectURL(mblob);document.head.appendChild(mlink);
+
+document.addEventListener('contextmenu',function(e){e.preventDefault();});
+
+</script>
+<script src="ads.js"></script>
+</body>
+</html>

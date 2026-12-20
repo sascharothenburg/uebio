@@ -19,41 +19,14 @@
 <meta property="og:image" content="https://uebio.de/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="app-shell.css">
+<link rel="stylesheet" href="uebio-iv.css?v=1.4">
 <style>
-
-.hdr-btns{display:flex;gap:8px;margin-top:6px;align-items:center}
-.hdr-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;background:rgba(255,255,255,.25);border-radius:20px;color:#fff;font-family:Nunito,sans-serif;font-size:.72rem;font-weight:800;text-decoration:none;cursor:pointer;border:none}
-.main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px;display:flex;flex-direction:column}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* Nur app-eigene Elemente und Abweichungen – Gemeinsames steht in uebio-iv.css */
 /* Startbildschirm */
-.intro{font-size:.92rem;color:#5b7185;margin-bottom:18px;line-height:1.5;font-weight:600}
-.sect-label{font-size:.72rem;font-weight:900;color:#0369a1;text-transform:uppercase;letter-spacing:.6px;margin:14px 2px 9px}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.choice{background:#f0f8ff;border:2px solid #dbeafe;border-radius:16px;padding:16px 12px;cursor:pointer;text-align:center;transition:.15s;display:flex;flex-direction:column;align-items:center;gap:7px}
-.choice:hover{border-color:#7dd3fc;transform:translateY(-2px)}
-.choice.sel{border-color:#0ea5e9;background:#e0f2fe;box-shadow:0 4px 14px rgba(14,165,233,.18)}
-.choice .ico{font-size:1.9rem;line-height:1}
-.choice .nm{font-weight:800;font-size:.92rem}
-.choice .ds{font-size:.7rem;color:#6b8299;font-weight:600;line-height:1.25}
-.tabs-toggle{display:flex;gap:8px;margin:0 2px 12px}
-.tabs-toggle button{flex:1;padding:10px;border:2px solid #dbeafe;border-radius:12px;background:#f0f8ff;font-family:Nunito,sans-serif;font-weight:800;font-size:.85rem;color:#5b7185;cursor:pointer;transition:.15s}
-.tabs-toggle button.act{background:#0369a1;border-color:#0369a1;color:#fff}
 .topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.topic-b{background:#f0f8ff;border:2px solid #dbeafe;border-radius:13px;padding:11px 6px;cursor:pointer;text-align:center;font-weight:800;font-size:.82rem;color:#0c2a43;transition:.15s}
-.topic-b:hover{border-color:#7dd3fc}
-.topic-b.sel{border-color:#0ea5e9;background:#e0f2fe;color:#075985}
-.topic-b .te{display:block;font-size:1.3rem;margin-bottom:3px}
-.topic-b .td{display:block;font-size:.66rem;color:#6b8299;font-weight:700;margin-top:2px}
-.start-btn{margin-top:16px;width:100%;padding:16px;border:none;border-radius:15px;background:linear-gradient(135deg,#075985,#0ea5e9);color:#fff;font-family:Nunito,sans-serif;font-size:1.05rem;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(14,165,233,.3)}
-.start-btn:disabled{background:#c3ddf0;box-shadow:none;cursor:not-allowed}
 /* Fortschrittsleiste */
 .progress-wrap{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.progress-bar{flex:1;height:10px;background:#dbeafe;border-radius:6px;overflow:hidden}
-.progress-fill{height:100%;background:linear-gradient(90deg,#0ea5e9,#7dd3fc);border-radius:6px;transition:width .35s ease;width:0%}
-.progress-txt{font-size:.78rem;font-weight:800;color:#0369a1;white-space:nowrap}
-.score-pill{font-size:.78rem;font-weight:800;color:#16a34a;white-space:nowrap}
 /* Aufgaben-Karten */
-.q-card{flex:1;display:flex;flex-direction:column}
 .q-prompt{font-size:.82rem;font-weight:800;color:#6b8299;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;text-align:center}
 /* Rechendreieck auf dem Bildschirm */
 .tri-wrap{position:relative;width:280px;height:268px;margin:6px auto 2px;flex-shrink:0}
@@ -69,40 +42,19 @@
 .tri-node.ok{border-color:#86efac;background:#f0fdf4;color:#16a34a}
 .tri-node.no{border-color:#fca5a5;background:#fef2f2;color:#dc2626}
 .tri-node.wrongshake{animation:shake .4s}
-@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .tri-in{width:100%;height:100%;border:none;background:transparent;text-align:center;font-family:Nunito,sans-serif;font-weight:900;font-size:1.35rem;color:inherit;outline:none;padding:0;-webkit-user-select:text;user-select:text;border-radius:inherit}
 .tri-hint{text-align:center;font-size:.74rem;color:#6b8299;font-weight:700;margin-top:2px}
 /* Antwortoptionen */
 .quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .quiz-opt{background:#f0f8ff;border:2.5px solid #dbeafe;border-radius:16px;padding:16px 12px;cursor:pointer;text-align:center;font-weight:900;font-size:1.5rem;color:#0c2a43;transition:.12s}
-.quiz-opt:hover{border-color:#7dd3fc}
-.quiz-opt.ok{border-color:#86efac;background:#f0fdf4;color:#16a34a}
-.quiz-opt.no{border-color:#fca5a5;background:#fef2f2;color:#dc2626}
-.quiz-opt.disabled{cursor:default;pointer-events:none}
 /* Zahlen-Chips */
-.chip-pool{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:10px}
 .num-chip{min-width:56px;height:52px;padding:0 12px;border-radius:12px;border:2.5px solid #dbeafe;background:#fff;font-weight:900;font-size:1.3rem;color:#0c2a43;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.12s}
-.num-chip:hover{border-color:#7dd3fc}
-.num-chip.used{opacity:.35;pointer-events:none}
 /* Feedback + Buttons */
 .feedback{text-align:center;font-weight:900;font-size:1.05rem;min-height:26px;margin:10px 0 2px;opacity:0;transition:.2s}
-.feedback.show{opacity:1}
-.feedback.ok{color:#16a34a}
-.feedback.no{color:#dc2626}
 .q-actions{display:flex;gap:10px;margin-top:auto;padding-top:12px}
-.act-btn{flex:1;padding:15px;border:none;border-radius:14px;font-family:Nunito,sans-serif;font-size:1rem;font-weight:900;cursor:pointer}
-.act-primary{background:linear-gradient(135deg,#075985,#0ea5e9);color:#fff}
-.act-primary:disabled{background:#c3ddf0;cursor:not-allowed}
-.act-ghost{background:#e0f2fe;color:#0369a1;border:2px solid #dbeafe}
-/* Ergebnis */
-.result{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
-.result .big{font-size:4.5rem;line-height:1}
-.result .rscore{font-size:2.2rem;font-weight:900;color:#0369a1}
-.result .rtxt{font-size:1.05rem;font-weight:700;color:#5b7185;max-width:300px;line-height:1.5}
-.result .rstars{font-size:2rem;letter-spacing:4px}
-.result-actions{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:10px}
 </style>
 <script src="rechendreieck-core.js"></script>
+<script src="uebio-iv.js?v=1.4"></script>
 <script src="back-button.js"></script>
 </head>
 <body class="s-mathe iv">
@@ -186,11 +138,6 @@ var EDGES=[['T','L'],['T','R'],['L','R']];
 var FIELDS=['T','L','R','TL','TR','LR'];
 
 /* ===== Hilfsfunktionen ===== */
-function shuffle(arr){
-  var a=arr.slice();
-  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
-  return a;
-}
 function ri(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
 
 /* Baut das Dreieck als absolut positionierte Felder ueber einem SVG mit den
@@ -290,12 +237,10 @@ function checkStartReady(){
    uns dann zurueck auf 'scr-start'; ein weiteres Zurueck verlaesst die App. */
 var curScreen='scr-start';
 var inSub=false;
-function show(scr){
-  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
-  document.getElementById(scr).classList.add('active');
+/* Bildschirmwechsel macht die Engine; hier nur die History-Buchfuehrung */
+function rdOnShow(scr){
   curScreen=scr;
-  var sub=(scr!=='scr-start');
-  if(sub){
+  if(scr!=='scr-start'){
     if(!inSub){ try{ history.pushState({rdSub:1},''); }catch(e){} inSub=true; }
   }else{
     inSub=false;
@@ -364,28 +309,11 @@ function startQuiz(){
   renderQuestion();
 }
 
-function updateProgress(){
-  document.getElementById('progFill').style.width=Math.round(state.idx/state.total*100)+'%';
-  document.getElementById('progTxt').textContent=(state.idx+1)+'/'+state.total;
-  document.getElementById('scorePill').innerHTML='\u2713 '+state.score;
-}
-function setFeedback(ok,msg){
-  var f=document.getElementById('feedback');
-  f.className='feedback show '+(ok?'ok':'no');
-  f.textContent=msg||(ok?'\u2705 Richtig!':'\u274c Leider falsch');
-}
-function clearFeedback(){ var f=document.getElementById('feedback'); f.className='feedback'; f.textContent=''; }
 function nextButton(){
   var act=document.getElementById('qActions'); act.innerHTML='';
   var b=document.createElement('button'); b.className='act-btn act-primary';
   b.textContent=(state.idx+1>=state.total)?'Ergebnis':'Weiter';
   b.addEventListener('click',nextQuestion); act.appendChild(b);
-}
-function nextQuestion(){
-  state.idx++;
-  if(state.idx>=state.total){ showResult(); return; }
-  state.answered=false;
-  renderQuestion();
 }
 
 /* ===== Frage rendern (Dispatch) ===== */
@@ -437,10 +365,13 @@ function renderQuiz(card,actions){
 }
 function checkQuiz(el,val,t){
   if(state.answered) return;
-  state.answered=true;
   var correct=t.vals[t.ask];
   var ok=(val===correct);
-  if(ok) state.score++;
+  if(ivCheck(ok)==='retry'){ el.classList.add('no','disabled'); setFeedback(false,'\u274c Noch nicht. Lies den Tipp und versuch es nochmal!'); return; }
+  state.answered=true;
+  var clean=ok&&!ivAssisted();
+  if(clean) state.score++;
+  ivLog(clean, '\u25b3 '+t.vals.T+' \u00b7 '+t.vals.L+' \u00b7 '+t.vals.R, ok&&!clean?'tip':null);
   document.querySelectorAll('.quiz-opt').forEach(function(x){
     x.classList.add('disabled');
     if(parseInt(x.textContent,10)===correct) x.classList.add('ok');
@@ -448,7 +379,7 @@ function checkQuiz(el,val,t){
   if(!ok) el.classList.add('no');
   var node=triNode(t.ask);
   node.classList.remove('ask'); node.classList.add(ok?'ok':'no'); node.textContent=correct;
-  setFeedback(ok, ok?'\u2705 Richtig!':'\u274c Richtig w\u00e4re '+correct);
+  setFeedback(ok, (ok?'\u2705 Richtig!':'\u274c Richtig w\u00e4re '+correct)+(ok&&!clean?' (mit Tipp)':''));
   nextButton();
 }
 
@@ -483,16 +414,26 @@ function checkType(t){
     if(!inp.value.trim()) anyEmpty=true;
   });
   if(anyEmpty){ setFeedback(false,'Bitte alle Felder ausf\u00fcllen'); return; }
-  state.answered=true;
   var res=Rechendreieck.check(t,answers);
-  if(res.ok) state.score++;
+  if(ivCheck(res.ok)==='retry'){
+    for(var kk in res.perField){
+      var nd=triNode(kk), ii=nd.querySelector('.tri-in');
+      if(res.perField[kk]){ nd.classList.add('ok'); if(ii) ii.readOnly=true; }
+      else { nd.classList.add('no'); if(ii){ ii.value=''; (function(nd,ii){ ii.addEventListener('input',function f(){ nd.classList.remove('no'); ii.removeEventListener('input',f); }); })(nd,ii); } }
+    }
+    setFeedback(false,'\u274c Noch nicht. Lies den Tipp und versuch es nochmal!'); return;
+  }
+  state.answered=true;
+  var ok=res.ok, clean=ok&&!ivAssisted();
+  if(clean) state.score++;
+  ivLog(clean, '\u25b3 '+t.vals.T+' \u00b7 '+t.vals.L+' \u00b7 '+t.vals.R, ok&&!clean?'tip':null);
   for(var k in res.perField){
     var node=triNode(k);
     node.classList.add(res.perField[k]?'ok':'no');
     if(!res.perField[k]) node.textContent=t.vals[k];
     else { var i=node.querySelector('.tri-in'); if(i) i.readOnly=true; }
   }
-  setFeedback(res.ok, res.ok?'\u2705 Alles richtig!':'\u274c '+res.richtig+' von '+res.gesamt+' richtig');
+  setFeedback(ok, (ok?'\u2705 Alles richtig!':'\u274c '+res.richtig+' von '+res.gesamt+' richtig')+(ok&&!clean?' (mit Tipp)':''));
   nextButton();
 }
 
@@ -523,7 +464,7 @@ function paintChips(){
     var node=triNode(k); if(!node) return;
     if(cs.t.given.indexOf(k)!==-1) return;
     node.classList.remove('active','filled');
-    if(cs.filled[k]!=null){ node.classList.add('filled'); node.textContent=cs.filled[k]; }
+    if(cs.filled[k]!=null){ node.classList.remove('no'); node.classList.add('filled'); node.textContent=cs.filled[k]; }
     else { node.textContent=''; }
     if(k===cs.active) node.classList.add('active');
   });
@@ -565,17 +506,24 @@ function updateChipAction(){
 }
 function checkChips(){
   if(state.answered) return;
-  state.answered=true;
   var cs=chipState, t=cs.t;
   var res=Rechendreieck.check(t,cs.filled);
-  if(res.ok) state.score++;
+  if(ivCheck(res.ok)==='retry'){
+    var first=null;
+    cs.open.forEach(function(k){ if(!res.perField[k]){ delete cs.filled[k]; triNode(k).classList.add('no'); if(first===null) first=k; } });
+    cs.active=first; paintChips(); setFeedback(false,'\u274c Noch nicht. Lies den Tipp und versuch es nochmal!'); return;
+  }
+  state.answered=true;
+  var ok=res.ok, clean=ok&&!ivAssisted();
+  if(clean) state.score++;
+  ivLog(clean, '\u25b3 '+t.vals.T+' \u00b7 '+t.vals.L+' \u00b7 '+t.vals.R, ok&&!clean?'tip':null);
   for(var k in res.perField){
     var node=triNode(k);
     node.classList.remove('active','filled');
     node.classList.add(res.perField[k]?'ok':'no');
     node.textContent=t.vals[k];
   }
-  setFeedback(res.ok, res.ok?'\u2705 Alles richtig!':'\u274c '+res.richtig+' von '+res.gesamt+' richtig');
+  setFeedback(ok, (ok?'\u2705 Alles richtig!':'\u274c '+res.richtig+' von '+res.gesamt+' richtig')+(ok&&!clean?' (mit Tipp)':''));
   nextButton();
 }
 
@@ -595,38 +543,91 @@ function checkError(k,el,t){
   if(k!==t.errKey){
     el.classList.add('no','wrongshake');
     setTimeout(function(){ el.classList.remove('no','wrongshake'); },500);
-    if(!t.missed){ t.missed=true; }
+    if(ivCheck(false)==='retry'){ setFeedback(false,'\u274c Noch nicht. Lies den Tipp und versuch es nochmal!'); return; }
+    /* zweiter Fehltipp: Lösung zeigen */
+    state.answered=true;
+    ivLog(false, '\u25b3 '+t.vals.T+' \u00b7 '+t.vals.L+' \u00b7 '+t.vals.R);
+    var right=triNode(t.errKey); right.classList.add('ok'); right.textContent=t.vals[t.errKey];
+    setFeedback(false,'\u274c Falsch war '+RD_NAME[t.errKey]+': richtig w\u00e4re '+t.vals[t.errKey]);
+    nextButton();
     return;
   }
+  ivCheck(true);
   state.answered=true;
-  if(!t.missed) state.score++;
+  var clean=!ivAssisted();
+  if(clean) state.score++;
+  ivLog(clean, '\u25b3 '+t.vals.T+' \u00b7 '+t.vals.L+' \u00b7 '+t.vals.R, clean?null:'tip');
   el.classList.add('ok');
   el.textContent=t.vals[k];
-  setFeedback(!t.missed, t.missed
-    ? '\u2705 Gefunden \u2013 richtig w\u00e4re '+t.vals[k]
-    : '\u2705 Gefunden! Richtig ist '+t.vals[k]);
+  setFeedback(true, clean ? '\u2705 Gefunden! Richtig ist '+t.vals[k] : '\u2705 Gefunden (mit Tipp) \u2013 richtig ist '+t.vals[k]);
   nextButton();
 }
 
 /* ===== Ergebnis ===== */
-function showResult(){
-  show('scr-result');
-  var pct=state.total?Math.round(state.score/state.total*100):0;
-  document.getElementById('rScore').textContent=state.score+' / '+state.total;
-  var stars = pct>=90?5 : pct>=75?4 : pct>=50?3 : pct>=30?2 : 1;
-  var s=''; for(var i=0;i<5;i++){ s+= i<stars?'\u2b50':'\u2606'; }
-  document.getElementById('rStars').textContent=s;
-  var big,txt;
-  if(pct>=90){ big='\ud83c\udf89'; txt='Super! Du hast die Rechendreiecke richtig gut drauf!'; }
-  else if(pct>=75){ big='\ud83d\ude04'; txt='Sehr gut! Fast alles richtig \u2013 weiter so!'; }
-  else if(pct>=50){ big='\ud83d\ude0a'; txt='Gut gemacht! \u00dcbe noch ein bisschen, dann sitzt es.'; }
-  else { big='\ud83d\udcaa'; txt='Weiter so! \u00dcbung macht den Meister \u2013 versuch es nochmal.'; }
-  document.getElementById('rBig').textContent=big;
-  document.getElementById('rTxt').textContent=txt;
+
+/* ===== Hinweise: Rechendreieck =====
+   Regel: Rechteck = Kreis + Kreis daneben.
+   Lösungsweg mit den echten Zahlen: fehlendes Rechteck -> plus,
+   fehlender Kreis -> zurückrechnen (minus). Nur Rechtecke gegeben
+   ("schwer") -> geschickt probieren: oberen Kreis bestimmen und prüfen. */
+var RD_NAME={T:'Kreis oben',L:'Kreis links',R:'Kreis rechts',TL:'Rechteck links',TR:'Rechteck rechts',LR:'Rechteck unten'};
+var RD_REL=[['TL','T','L'],['TR','T','R'],['LR','L','R']];
+function rdSolve(t,targets){
+  var v=t.vals, known={}, steps=[], kind=null;
+  t.given.forEach(function(g){ known[g]=1; });
+  function done(){ return targets.every(function(k){ return known[k]; }); }
+  var guard=0;
+  while(!done() && guard++<10){
+    var moved=false;
+    RD_REL.forEach(function(r){
+      var o=r[0], a=r[1], b=r[2];
+      if(!known[o] && known[a] && known[b]){ steps.push(RD_NAME[o]+': '+v[a]+' + '+v[b]+' = '+v[o]); known[o]=1; moved=true; kind=kind||'plus'; }
+      else if(known[o] && known[a] && !known[b]){ steps.push(RD_NAME[b]+': '+v[o]+' \u2212 '+v[a]+' = '+v[b]); known[b]=1; moved=true; kind=kind||'minus'; }
+      else if(known[o] && !known[a] && known[b]){ steps.push(RD_NAME[a]+': '+v[o]+' \u2212 '+v[b]+' = '+v[a]); known[a]=1; moved=true; kind=kind||'minus'; }
+    });
+    if(!moved){
+      /* nur Rechtecke bekannt: der obere Kreis ist (links + rechts − unten) : 2 */
+      steps.push('Probiere f\u00fcr den Kreis oben die '+v.T+':');
+      steps.push('links '+v.TL+' \u2212 '+v.T+' = '+v.L+', rechts '+v.TR+' \u2212 '+v.T+' = '+v.R);
+      steps.push('Probe unten: '+v.L+' + '+v.R+' = '+v.LR+' \u2713');
+      known.T=known.L=known.R=1; kind=kind||'try';
+    }
+  }
+  return {steps:steps, kind:kind};
+}
+function hintRD(t,mode){
+  if(mode==='error'){
+    var s=t.shown, st=[];
+    RD_REL.forEach(function(r){
+      var sum=s[r[1]]+s[r[2]], okk=(sum===s[r[0]]);
+      st.push(s[r[1]]+' + '+s[r[2]]+' = '+sum+(okk?' \u2713':' \u2717 (dort steht '+s[r[0]]+')'));
+    });
+    st.push('Falsch ist: '+RD_NAME[t.errKey]+' \u2013 richtig w\u00e4re '+t.vals[t.errKey]);
+    return {tip:'Rechne jede Seite nach: Stimmt Kreis + Kreis = Rechteck? Die falsche Zahl liegt dort, wo es nicht passt.', steps:st};
+  }
+  var open = mode==='quiz' ? [t.ask] : FIELDS.filter(function(f){ return t.given.indexOf(f)<0; });
+  var r=rdSolve(t,open);
+  var tip = r.kind==='plus'  ? 'Ein Rechteck ist immer die Summe der beiden Kreise daneben.'
+          : r.kind==='minus' ? 'Rechne zur\u00fcck: Rechteck minus den Kreis, den du schon kennst.'
+          : 'Probiere eine Zahl f\u00fcr den Kreis oben und pr\u00fcfe damit alle drei Seiten.';
+  return {tip:tip, steps:r.steps};
 }
 
 /* ===== Init ===== */
 buildLevelGrid();
+UebioIV.init({
+  app:'rechendreieck',
+  topicAttr:'level',
+  topicOf:function(s){ return s.level ? s.range+'|'+s.level : null; },
+  onShow:rdOnShow,
+  hint:hintRD,
+  praise:{
+    top:'Super! Du hast die Rechendreiecke richtig gut drauf!',
+    good:'Sehr gut! Fast alles richtig \u2013 weiter so!',
+    mid:'Gut gemacht! \u00dcbe noch ein bisschen, dann sitzt es.',
+    low:'Weiter so! \u00dcbung macht den Meister \u2013 versuch es nochmal.'
+  }
+});
 
 /* ===== PWA ===== */
 var manifest={name:'Rechendreiecke',short_name:'Rechendreiecke',start_url:'.',display:'standalone',background_color:'#eff6ff',theme_color:'#0369a1',icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='80' fill='%230369a1'/%3E%3Cpath d='M256 120L392 372H120Z' fill='none' stroke='white' stroke-width='28' stroke-linejoin='round'/%3E%3C/svg%3E",sizes:'512x512',type:'image/svg+xml',purpose:'any maskable'}]};
